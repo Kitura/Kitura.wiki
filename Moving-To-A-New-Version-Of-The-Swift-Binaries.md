@@ -1,7 +1,6 @@
 WORK IN PROGRESS - IGNORE FOR NOW
 
-
-When a new version of the Swift binaries comes out, we should follow these steps:
+When a new version of the [Swift binaries](https://swift.org/download/) comes out, we should follow the following steps:
 
 1) Install the latest binaries (SWIFT) on OS X and Linux (Ubuntu v15.10) (SWIFT AND LIBSIDPATH).
 2) Test the develop branch to determine if it builds just fine on both operating systems. COMPILATION OF KITURRA AND TEST CASES.
