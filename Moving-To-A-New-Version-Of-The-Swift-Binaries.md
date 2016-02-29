@@ -1,6 +1,6 @@
 When a new version of the [Swift binaries](https://swift.org/download/) comes out, we should follow these steps:
 
-1) Install the latest binaries (Swift) on OS X and (Swift + libdispatch) on Ubuntu v15.10.
+1) Install the latest binaries (Swift) on OS X and (Swift + libdispatch) on Ubuntu v15.10 on your test systems.
 
 2) Test the develop branch to determine if it builds on both operating systems using the latest binaries. This includes compilation of the Kitura modules and also the test modules. If Kitura and test modules build and execute just fine, then we can proceed to update the docker image used for CI builds (we can then notify a developer that can make the necessary changes to the docker image and test the Travis CI builds). 
 
