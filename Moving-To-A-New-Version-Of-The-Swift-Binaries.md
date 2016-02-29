@@ -2,7 +2,7 @@ When a new version of the [Swift binaries](https://swift.org/download/) comes ou
 
 1) Install the latest binaries (Swift) on OS X and (Swift + libdispatch) on Ubuntu v15.10 on your test systems.
 
-2) Test the develop branch to determine if it builds on both operating systems using the latest binaries. This includes compilation of the **Kitura modules** and also the **test modules**. If Kitura and test modules build and execute just fine, then we can proceed to update the Docker image used for CI builds (we can then notify a developer that can make the necessary changes to the Docker image and test the Travis CI builds). 
+2) Test the develop branch to determine if it builds on both operating systems using the latest binaries. This includes compilation of the **Kitura modules** and also the **test modules**. If Kitura and test modules build and execute just fine, then we can proceed to update the Docker image used for CI builds (i.e. notify a developer that can update the Docker image and test the Travis CI builds). 
 
 3) If the Kitura modules and/or the test modules in the develop branch do not compile with the latest Swift binaries, then let's create a separate branch from develop to test further and make any necessary changes to have a successful. Please note that the main purpose for having a separate branch is to avoid breaking the develop branch and current Travis CI build while we figure things out. Note that having a separate branch will not address the tagging requirements imposed by SPM. If you find yourself having to make changes across multiple Kitura Swift Packages to build the modules and test classes with the latest Swift binaries, then the following approach is recommended:
 
