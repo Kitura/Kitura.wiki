@@ -1,4 +1,4 @@
-When a new version of the [Swift binaries](https://swift.org/download/) comes out, we should follow these steps:
+This page document the steps the Kitura development team should follow when moving to a new version of the [Swift binaries](https://swift.org/download/):
 
 1) Install the latest binaries (Swift) on OS X and (Swift + libdispatch) on Ubuntu v15.10 on your test systems.
 
