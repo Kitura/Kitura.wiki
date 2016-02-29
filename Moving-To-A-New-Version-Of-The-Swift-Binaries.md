@@ -10,4 +10,4 @@ When a new version of the [Swift binaries](https://swift.org/download/) comes ou
 * You can then push those changes to a separate branch.
 * Your changes are now saved and can be pulled down to different VMs or systems.
 
-4) Once we have the Kitura modules and test modules compiling and executing using the Swift binaries, then we can proceed to update the Docker image used for CI builds (we can then notify a developer that can make the necessary changes to the Docker image and test the Travis CI builds).
+4) Once we can compile and execute the Kitura modules and test modules using the Swift binaries, then we can proceed to update the Docker image used for Travis CI builds (i.e. notify a developer that can update the Docker image and test the Travis CI builds).
