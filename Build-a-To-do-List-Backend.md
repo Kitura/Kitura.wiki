@@ -2,12 +2,10 @@
 
 Kitura is a lightweight web framework that allows you to easily build web services with complex routes. Much of its design was inspired by <a href="http://expressjs.com" target="_blank">Express.js</a> based on the success of its overall design in particular URL routing and pluggable middleware. Kitura takes these principles and adds the advantages of Swift, which include:
 
-<ul>
-	<li>Compiled native-code</li>
-	<li>Type-safety</li>
-	<li>Optionals</li>
-	<li>Multi-programming based on Grand Central Dispatch</li>
-</ul>
+- Compiled native-code
+- Type-safety
+- Optionals
+- Multi-programming based on Grand Central Dispatch
 
 The combination of these features provides the foundation for an extendable and robust web framework.
 
@@ -15,7 +13,7 @@ This enables both mobile frontend and backend portions of an application to be w
 
 In addition, web developers who are used to other routing frameworks such Express, Sinatra, or Flask will be able to easily create or port web apps over to the Swift language.
 
-<h1>Creating a to-do list app</h1>
+#Creating a to-do list app
 
 For this tutorial, we follow the API created for web-based to-do lists <a href="http://todomvc.com">TodoMVC</a>. You can view many framework and language implementations of this same API on <a href="http://www.todobackend.com">TodoBackend</a>. We will implement our own in Swift. If you want to grab the source of the finished project:
 
