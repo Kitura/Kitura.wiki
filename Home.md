@@ -12,3 +12,7 @@
 
  - [Moving to a New Version of the Swift Binaries](https://github.com/IBM-Swift/Kitura/wiki/Moving-To-A-New-Version-Of-The-Swift-Binaries)
 
+4. Performance/Scalability
+
+5. Security
+
