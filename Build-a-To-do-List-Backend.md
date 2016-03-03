@@ -21,12 +21,11 @@ For this tutorial, we follow the API created for web-based to-do lists <a href="
 
 Along the way, you will learn to:
 
-<ol>
-<li>Create GET, POST, PUT, DELETE routes with URL parameters</li>
-<li>Parse JSON messages</li>
-<li>Handle concurrency on shared resources</li>
-<li>Create custom middleware that allows cross-origin requests</li>
-</ol>
+1. Create GET, POST, PUT, DELETE routes with URL parameters
+2. Parse JSON messages
+3. Handle concurrency on shared resources
+4. Create custom middleware that allows cross-origin requests
+
 
 1) Set up your Mac or Linux environment to run <a href="https://github.com/IBM-Swift/Kitura" target="_blank">Kitura</a>
 
@@ -34,7 +33,7 @@ Kitura applications support both Mac OS X and Linux. Because of the differences 
 
 2) We will create a directory structure:
 
-[bash]
+```
   +-- Package.swift
   +-- Sources
   |   +-- TodoList
@@ -45,13 +44,13 @@ Kitura applications support both Mac OS X and Linux. Because of the differences 
   |           +-- TodoCollection.swift
   |           +-- TodoCollectionArray.swift
   |           +-- TodoItem.swift
-  [/bash]
+```
 
 The <a href="https://github.com/apple/swift-package-manager">Swift Package Manager</a> expects the files to be laid out in a particular manner. Every Swift project must have a directory called Sources. For every subdirectory inside of Sources, the package manager will either build an executable file or a Swift module. For example, since our subdirectory is called TodoList with a main.swift file inside, the build will produce a TodoList executable. Our choice to put the TodoCollection and TodoItem inside of Models and App.swift inside of Controllers is only a matter of organizing our code, and not enforced by Kitura or the Swift Package Manager.
 
 3) Create a Package.swift file:
 
-[swift]
+```swift
 import PackageDescription
 
 let package = Package(
@@ -61,62 +60,62 @@ let package = Package(
       .Package(url: &quot;https://github.com/IBM-Swift/HeliumLogger.git&quot;, versions: Version(0,0,0)..&lt;Version(0,1,0))
     ]
 )
-[/swift]
+```
 
 4) Create a main.swift file:
 
 In order to use Kitura in your application, import the core modules in the Kitura project. Kitura is organized as a collection of several modules, which makes it highly extendable. For instance, KituraSys provides general-purpose utilities that are used by all the modules in the Kitura project, KituraNet provides an implementation of an HTTP Server, and KituraRouter provides support for parsing and matching regular expressions.
 
-[swift]
+```swift
 import KituraRouter
 import KituraNet
 import KituraSys
-[/swift]
+```
 
 In the main.swift file, we will set up the Kitura router as well as our collection of to-do items, then instruct the HTTPServer to listen to port 8090 for new connections.
 
-[swift]
+```swift
 ///
 /// The Kitura router
 ///
 let router = Router()
-[/swift]
+```
 
 We will store the to-do items in a shared resource DAO (Data Access Object) called 'todos'. The DAO will be a protocol for which more powerful databases could be supported in the future. In future blog posts, we will leverage Cloudant using this TodoCollection DAO.  
 
-[swift]
+```swift
 ///
 /// Setup the database
 ///
 let todos: TodoCollection = TodoCollectionArray()
-[/swift]
+```
 
 
 Create a file called Controllers/App.swift. Here we will define function called setupRoutes that our main.swift file will call to set up our routes. We will pass the reference to the router and the data access object with this function:
 
-[swift]
+```swift
 ///
 /// Call a helper function to create routes in App.swift
 ///
 setupRoutes( router, todos: todos )
-[/swift]
+```
 
 Back on your main.swift file at the end, set up an HTTP server that listens to port 8090:
 
-[swift]
+```swift
 ///
 /// Listen to port 8090
 ///
 let server = HttpServer.listen(8090, delegate: router)
 
 Server.run()
-[/swift]
+```
 
 5) Set up middleware to parse incoming JSON in the body of client requests in your App.swift file in setupRoutes:
 
-[swift]
+```swift
 router.use(&quot;/*&quot;, middleware: BodyParser())
-[/swift]
+```
 
 BodyParser gives routers the ability to parse the JSON message describing the title of the item and its position in the list.
 
