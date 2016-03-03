@@ -123,7 +123,7 @@ BodyParser gives routers the ability to parse the JSON message describing the ti
 
 Kitura supports multiple HTTP method types such GET, POST, PUT, and DELETE. We match incoming requests on the regular expression `/`, and when this match is made, the supplied closure is invoked. The arguments entering the closure are the request, response, and next element. The request contains the header information and the body. The response object is used to serialize data, JSON, or plaintext out to the client. Content types can be specified here as well. The method 'next' is a closure that should be invoked at the end of your handler block. By invoking 'next,' the router will proceed to process the next element that matches the regular expression. If you want to ensure that no other matching routes are handled after the current route, omit the next() call.
 
-[swift]
+```swift
 router.get(&quot;/&quot;) {
    request, response, next in
 
@@ -133,7 +133,7 @@ router.get(&quot;/&quot;) {
 
     next()
 }
-[/swift]
+```
 
 In this code segment, the library SwiftyJSON is used to convert the Dictionary representation of the to-do list to a JSON String. Calling sendJson() will send the String and set the response's header 'Content-Type' to 'application/json'.
 
@@ -141,7 +141,7 @@ In this code segment, the library SwiftyJSON is used to convert the Dictionary r
 
 When the client needs to add a to-do list item, they add a JSON string to the body of the request, which describes the title of the item, the order (position) in the list where it needs to be inserted, and whether the task has been completed or not. Therefore, in the handler we parse the JSON message and get each of the fields:
 
-[swift]
+```swift
 ///
 /// Add a to-do list item
 ///
@@ -169,13 +169,13 @@ router.post(&quot;/&quot;) {
         }
 
 }
-[/swift]
+```
 
 In the above code, request.body returns the body of the request as an Optional. If the Optional is nil, we return a Bad Request response. If the body exists, we attempt to parse the JSON; if successful, we use the DAO to write the item to the database and return the TodoItem of the newly created item back to the client.
 
 8) Create a DAO protocol in Models/TodoCollection.swift:
 
-[swift]
+```swift
 protocol TodoCollection {
     var count: Int { get }
     func clear()
@@ -185,13 +185,13 @@ protocol TodoCollection {
     func update(id: String, title: String?, order: Int?, completed: Bool?) -&gt; TodoItem?
     func delete(id: String)
 }
-[/swift]
+```
 
 9) Create the TodoItem model in Models/TodoItem.swift:
 
 For the model object, we need the ability to easily serialize the struct to a Swift Dictionary. We create a serialize function that handles this conversion for us:
 
-[swift]
+```swift
 struct TodoItem {
     var id: String = &quot;&quot;
     var order: Int = 0
@@ -209,7 +209,7 @@ struct TodoItem {
         return result
     }
 }
-[/swift]
+```
 
 10) Implement the TodoCollection DAO in Models/TodoCollectionArray.swift
 
@@ -217,21 +217,21 @@ For our implementation, we will not be using a database or in-memory database. W
 
 Instead, we will store the items in a Dictionary in memory.
 
-[swift]
+```swift
 private var _collection = [String: TodoItem]()
-[/swift]
+```
 
 Because Kitura is multithreaded, we need to be careful with writes to the shared object TodoCollection. We will handle writes synchronously using a Queue from KituraSys. You can create a queue using:
 
-[swift]
+```swift
 let writingQueue = Queue(type: .SERIAL, label: &quot;Writing Queue&quot;)
-[/swift]
+```
 
 On iOS, Queues are created using NSOperationQueue. Since open source Swift does not yet have an implementation for NSOperations and NSoperationQueue, we directly make calls to the libDispatch library for handling synchronous and asynchronous operations. At this point, Kitura's threading model is simple. There is one thread continually listening for new connections; when a connection has been established, a thread is spawned to handle the ClientRequest. In the future, we expect to move to thread pooling.
 
 In the following code, we define a closure that modifies the collection and pass it to the synchronous queue:
 
-[swift]
+```swift
 func add(title: String, order: Int, completed: Bool) -&gt; TodoItem {
 
         var original: String
@@ -257,27 +257,27 @@ func add(title: String, order: Int, completed: Bool) -&gt; TodoItem {
         return newItem
 
     }
-[/swift]
+```
 
 After executing that code, we return the TodoItem of the post that was created so that it can be serialized as JSON and sent back to the client.
 
 To delete objects that match an id:
 
-[swift]
+```swift
 func delete(id: String) {
         writingQueue.queueSync() {
             self._collection.removeValueForKey(id)
         }
 }
-[/swift]
+```
 
 The serialize function iterates through the List and converts the list of TodoItems to a list of Dictionaries:
 
-[swift]
+```swift
 static func serialize(items: [TodoItem]) -&gt; [JSONDictionary] {
   return items.map { $0.serialize() }
 }
-[/swift]
+```
 
 <h2>Enable cross-origin requests to your backend</h2>
 
@@ -285,7 +285,7 @@ We will be using an existing front-end JavaScript app that is hosted at http://t
 
 Add to your Controllers/App.swift file the following class definition:
 
-[swift]
+```swift
 class AllRemoteOriginMiddleware: RouterMiddleware {
     func handle(request: RouterRequest, response: RouterResponse, next: () -&gt; Void) {
         response.setHeader(&quot;Access-Control-Allow-Origin&quot;, value: &quot;*&quot;)
@@ -296,15 +296,15 @@ class AllRemoteOriginMiddleware: RouterMiddleware {
 }
 
 router.use(&quot;/*&quot;, middleware: AllRemoteOriginMiddleware())
-[/swift]
+```
 
 We are currently working on getting a Build Script that will allow you to quickly deploy applications written with Kitura on Bluemix and other platforms. 
 
 11) Run your server:
 
-   [bash]
+```shell
    ./.build/debug/TodoList
-   [/bash]
+```
 
 After the executable is running and listening for connections on localhost:8090, you can test out the application by using the TodoBackend web page. This web page can use any backend that implements the API by supplying the address to your backend. View your to-do list at the following address:
 
