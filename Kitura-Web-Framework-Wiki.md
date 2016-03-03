@@ -6,6 +6,7 @@
 2. Tutorials
 
  a. [Learn to Build a To-Do List backend](https://github.com/IBM-Swift/Kitura/wiki/Build-a-To-do-List-Backend)
+ b. [Testing your Kitura Apps](https://github.com/IBM-Swift/Kitura/wiki/Testing-your-Kitura-Apps)
 
 3. DevOps
 
