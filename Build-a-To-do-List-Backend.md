@@ -54,10 +54,10 @@ The <a href="https://github.com/apple/swift-package-manager">Swift Package Manag
 import PackageDescription
 
 let package = Package(
-    name: &quot;TodoList&quot;,
+    name: "TodoList";,
     dependencies: [
-      .Package(url: &quot;https://github.com/IBM-Swift/Kitura-router.git&quot;, majorVersion: 0),
-      .Package(url: &quot;https://github.com/IBM-Swift/HeliumLogger.git&quot;, versions: Version(0,0,0)..&lt;Version(0,1,0))
+      .Package(url: "https://github.com/IBM-Swift/Kitura-router.git", majorVersion: 0),
+      .Package(url: "https://github.com/IBM-Swift/HeliumLogger.git", versions: Version(0,0,0)..<Version(0,1,0))
     ]
 )
 ```
@@ -114,7 +114,7 @@ Server.run()
 5) Set up middleware to parse incoming JSON in the body of client requests in your App.swift file in setupRoutes:
 
 ```swift
-router.use(&quot;/*&quot;, middleware: BodyParser())
+router.use("/*", middleware: BodyParser())
 ```
 
 BodyParser gives routers the ability to parse the JSON message describing the title of the item and its position in the list.
