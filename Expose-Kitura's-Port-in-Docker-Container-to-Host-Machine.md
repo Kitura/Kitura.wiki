@@ -18,6 +18,6 @@ These are the steps to expose Kitura's port in a Docker container to the host (e
 - host port: 8090
 - guest port: &lt;the host port reported under the PORTS column (e.g. 32768)&gt;
 
-7) Click OK and OK again to save the settings for the virtual machine.
+7) Click `OK` and `OK` again to save the settings for the virtual machine.
 
-8) Open your browser and go to: http://localhost:8090 and you should see the Kitura welcome page.
+8) Open your browser and go to `http://localhost:8090`. You should see the Kitura welcome page.
