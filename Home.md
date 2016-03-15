@@ -7,7 +7,7 @@
 
  - [Learn to Build a To-Do List backend](https://github.com/IBM-Swift/Kitura/wiki/Build-a-To-do-List-Backend)
  - [Testing your Kitura Apps](https://github.com/IBM-Swift/Kitura/wiki/Testing-your-Kitura-Apps)
- - [Testing your Kitura Apps](https://github.com/IBM-Swift/Kitura/wiki/Testing-your-Kitura-Apps)
+ - [Expose Kitura's Port in Docker Container to Host Machine](https://github.com/IBM-Swift/Kitura/wiki/Expose Kitura's Port in Docker Container to Host Machine)
 
 3. DevOps
 
