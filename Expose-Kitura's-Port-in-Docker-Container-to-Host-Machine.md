@@ -16,7 +16,7 @@ These are the steps to expose Kitura's port in a Docker container to the host (e
 - protocol: tcp
 - host ip: 127.0.0.1
 - host port: 8090
-- guest port: <the host port reported under the PORTS column (e.g. 32768)>
+- guest port: &lt;the host port reported under the PORTS column (e.g. 32768)&gt;
 
 7) Click OK and OK again to save the settings for the virtual machine.
 
