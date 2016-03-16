@@ -6,7 +6,7 @@ These are the steps to expose Kitura's port in a Docker container to the host (e
 
 3) Inspect the values under the PORTS column for the container you just started. You should see something like the following: `0.0.0.0:32768->8090/tcp`. This means that Kitura’s port `8090` in the Docker container is mapped to port `32768` on the host. Now, the host in this case is not the OS X laptop. Instead, it is the Virtual Box machine that Docker uses.
 
-4) Go to Virtual Box, and open the settings for the virtual machine that is running Docker (i.e. right click on the virtual machine and select `Settings`).
+4) Go to Virtual Box, and open the settings panel for the virtual machine that is running Docker (i.e. right click on the virtual machine and select `Settings`).
 
 5) Go to the Network tab and click on `Port Forwarding`.
 
