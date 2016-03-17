@@ -1,1 +1,42 @@
-This will cover how to build a test framework for your web apps.
+**This article will walk you through setting up tests in accordance of the XCTest framework which is bundled with the Swift binary.**
+
+# Setting up the Tests directory
+1. In the root level of your project, create a folder called `Tests`.
+2. Inside the `Tests` directory you'll need to create a folder for holding your test suite module. I recommend that it is the same name as your App module.
+
+# Creating Test Cases
+1. Create a new Swift file in the test suite folder.
+2. When setting up this file you'll want to add `@testable import <module-name>` for each of the modules you want to test. (Note the `@testable` keyword allows you to call internal methods in your tests)
+3. Create your testing class as a subclass of `XCTestCase`
+4. Create each test case as a different function within the testing class. Note that each function must begin with the string "test". You can use [Apple's guide](https://developer.apple.com/library/mac/documentation/DeveloperTools/Conceptual/testing_with_xcode/chapters/04-writing_tests.html) for tips on how to make good test cases.
+5. For Linux compatibility, you will need to add an additional variable to your test class named `allTests` which has the signature `static var allTests : [(String, TestNSURL -> () throws -> Void)]`. This should hold an array of tuples matching a string name to the function name for each test case.
+
+# Creating Test Main (Linux only)
+1. Inside your `Tests` directory, create a new file called `LinuxMain.swift`.
+2. In this file import all your test modules. The names of the test modules are `<folder-name>test`.
+3. Import `XCTest` as well
+4. Initiate XCTMain with an array of instances of all your XCTest classes. Ex. `XCTMain([
+    TestClass1(), TestClass2])`
+
+# Run Tests
+1. In your projects root directory run the command `swift test`.
+
+# Example Test File
+```
+@testable import MyModule
+
+class MyModuleTests: XCTestCase {
+    var allTests : [(String, () throws -> Void)] {
+        return [
+            ("testAsserts", testAsserts)
+        ]
+    }
+    
+    func testAsserts() {
+        XCTAssertEqual(1, 1, "Message shown when assert fails")
+        XCTAssertNil(foo, "Message shown when assert fails")
+        XCTFail("Message always shows since this always fails")
+        // Other Asserts can be used as well
+    }
+}
+```
