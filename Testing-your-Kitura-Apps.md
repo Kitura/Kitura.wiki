@@ -22,7 +22,8 @@
 1. In your projects root directory run the command `swift test`.
 
 # Example Test File
-```
+
+```swift
 @testable import MyModule
 
 class MyModuleTests: XCTestCase {
