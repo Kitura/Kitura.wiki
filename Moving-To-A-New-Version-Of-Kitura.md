@@ -1,1 +1,0 @@
-1. Update README, https://github.com/IBM-Swift/Kitura#developing-kitura-applications, step 3, Package.swift example.
