@@ -1,6 +1,4 @@
 
-# Setting up XCode
-
 1. Install both the 03-15 and the 03-01 DEVELOPMENT snapshots    
 2. Go to your project directory and run `swift build --generate-xcodeproj .` (make sure this swift-build is the 03-15 version)
 3. Open the generated project in XCode
