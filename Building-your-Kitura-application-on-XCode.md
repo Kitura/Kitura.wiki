@@ -1,6 +1,6 @@
 
-1. Install both the 03-15 and the 03-01 DEVELOPMENT snapshots    
-2. Go to your project directory and run `swift build --generate-xcodeproj .` (make sure this swift-build is the 03-15 version)
+1. Install both the 03-24 and the 03-01 DEVELOPMENT snapshots    
+2. Go to your project directory and run `swift build --generate-xcodeproj .` (make sure this swift-build is the 03-24 version)
 3. Open the generated project in XCode
 4. XCode->Preferences->Components select 03-01 Toolchain
 5. Change the "Runpath Search Paths" on your executable from 03-15 toolchain to directory where 03-01 toolchain exists
