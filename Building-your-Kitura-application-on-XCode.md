@@ -1,3 +1,4 @@
+## Setting up an XCode project for your Kitura application 
 
 1. Install the 04-12 DEVELOPMENT snapshots of the Swift toolchain    
 2. Go to your project directory where you have your Package.swift file 
