@@ -18,4 +18,4 @@ Although the generation of XCode projects are almost perfect, Kitura uses C modu
 
 ## Develop iOS application and Kitura on the same workspace
 
-
+**Note, there seems to be many changes between Swift 3.0 and Swift 2.2 in regards to UIKit and other libraries one uses in iOS development.**
