@@ -23,6 +23,6 @@ Although the generation of XCode projects are almost perfect, Kitura uses C modu
 1. Follow the above instructions for creating an XCode project for your Kitura-based backend application. ./TodoList-server.xcodeproj
 2. Create a new iOS project and sources in a new subdirectory ex. `client/TodoList-ios.xcodeproj`
 3. Create a new Xcode workspace in the root of your directory `./TodoList.xcworkspace` 
-4. Open up finder and drag and drop your TodoList-server.xcodeproj and TodoList-io.xcodeproj to your workspace.
+4. Open up finder and drag and drop your TodoList-server.xcodeproj and TodoList-ios.xcodeproj to your workspace.
 5. Be sure to choose to create new references to these projects and sources, but do not actually copy the files in the filesystem.
 6. Select the scheme you wish to build the server and the client respectively.
