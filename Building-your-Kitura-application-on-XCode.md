@@ -7,7 +7,8 @@
   - /usr/local/include
 7. Add to both Kitura and KituraNet the following "Library Search Path"
   - /usr/local/lib
-8. Change the build scheme to your runnable executable (mine is TodoList). By default it is the module of the same name which won't run.
+8. Change the build scheme to your runnable executable (mine is TodoList). 
+   By default it is the module of the same name which won't run.
 9. Run :)
 
 
