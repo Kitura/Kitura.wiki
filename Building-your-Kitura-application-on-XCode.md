@@ -1,5 +1,7 @@
 ## Setting up an XCode project for your Kitura application 
 
+Currently, you can build Kitura-based applications in XCode. This gives you features such as debugging, autocompletion, and syntax checking. The Swift package manager has the ability to generate XCode projects by reading your Package.swift file. It will automatically set up several targets that will be built using XCode- note that when XCode builds the project it is not using `swift build` rather using its normal build process.
+
 1. Install the 04-12 DEVELOPMENT snapshots of the Swift toolchain    
 2. Go to your project directory where you have your Package.swift file 
 3. Run `swift build --generate-xcodeproj .` 
