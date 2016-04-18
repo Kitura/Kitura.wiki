@@ -2,6 +2,7 @@
 
 ##Table of Contents:
 1. Introduction
+ - Roadmap
 
 2. Tutorials
  - [Setting up your project in XCode](https://github.com/IBM-Swift/Kitura/wiki/Building-your-Kitura-application-on-XCode)
