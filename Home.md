@@ -1,21 +1,21 @@
 **Welcome to the Kitura wiki!**
 
 ##Table of Contents:
-1. Introduction
+1. **Introduction**
  - Roadmap
 
-2. Tutorials
+2. **Tutorials**
  - [Setting up your project in XCode](https://github.com/IBM-Swift/Kitura/wiki/Building-your-Kitura-application-on-XCode)
  - [Learn to Build a To-Do List backend](https://github.com/IBM-Swift/Kitura/wiki/Build-a-To-do-List-Backend)
  - [Testing your Kitura Apps](https://github.com/IBM-Swift/Kitura/wiki/Testing-your-Kitura-Apps)
  - [Expose Kitura's Port in Docker Container to Host Machine](https://github.com/IBM-Swift/Kitura/wiki/Expose-Kitura's-Port-in-Docker-Container-to-Host-Machine)
  - [Leverage Docker For Your Development Environment Setup](https://github.com/IBM-Swift/Kitura/wiki/Leverage-Docker-For-Your-Development-Environment-Setup)
 
-3. DevOps
+3. **DevOps**
 
  - [Moving to a New Version of the Swift Binaries](https://github.com/IBM-Swift/Kitura/wiki/Moving-To-A-New-Version-Of-The-Swift-Binaries)
 
-4. Performance/Scalability
+4. **Performance/Scalability**
 
-5. Security
+5. **Security**
 
