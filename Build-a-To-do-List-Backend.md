@@ -124,7 +124,7 @@ BodyParser gives routers the ability to parse the JSON message describing the ti
 Kitura supports multiple HTTP method types such GET, POST, PUT, and DELETE. We match incoming requests on the regular expression `/`, and when this match is made, the supplied closure is invoked. The arguments entering the closure are the request, response, and next element. The request contains the header information and the body. The response object is used to serialize data, JSON, or plaintext out to the client. Content types can be specified here as well. The method 'next' is a closure that should be invoked at the end of your handler block. By invoking 'next,' the router will proceed to process the next element that matches the regular expression. If you want to ensure that no other matching routes are handled after the current route, omit the next() call.
 
 ```swift
-router.get(&quot;/&quot;) {
+router.get("/") {
    request, response, next in
 
     let json = JSON(TodoCollectionArray.serialize(todos.getAll()))
@@ -145,16 +145,16 @@ When the client needs to add a to-do list item, they add a JSON string to the bo
 ///
 /// Add a to-do list item
 ///
-router.post(&quot;/&quot;) {
+router.post("/") {
     request, response, next in
 
     if let body = request.body {
 
             if let json = body.asJson() {
 
-                let title = json[&quot;title&quot;].stringValue
-                let order = json[&quot;order&quot;].intValue
-                let completed = json[&quot;completed&quot;].boolValue
+                let title = json["title"].stringValue
+                let order = json["order"].intValue
+                let completed = json["completed"].boolValue
 
                 let newItem = todos.add(title, order: order, completed: completed)
 
@@ -164,7 +164,7 @@ router.post(&quot;/&quot;) {
 
             }
         } else {
-            Log.warning(&quot;No body&quot;)
+            Log.warning("No body")
             response.status(HttpStatusCode.BAD_REQUEST)
         }
 
@@ -179,10 +179,10 @@ In the above code, request.body returns the body of the request as an Optional. 
 protocol TodoCollection {
     var count: Int { get }
     func clear()
-    func getAll() -&gt; [TodoItem]
-    static func serialize(items: [TodoItem]) -&gt; [JSONDictionary]
-    func add(title: String, order: Int, completed: Bool) -&gt; TodoItem
-    func update(id: String, title: String?, order: Int?, completed: Bool?) -&gt; TodoItem?
+    func getAll() -> [TodoItem]
+    static func serialize(items: [TodoItem]) -> [JSONDictionary]
+    func add(title: String, order: Int, completed: Bool) -> TodoItem
+    func update(id: String, title: String?, order: Int?, completed: Bool?) -> TodoItem?
     func delete(id: String)
 }
 ```
@@ -193,19 +193,19 @@ For the model object, we need the ability to easily serialize the struct to a Sw
 
 ```swift
 struct TodoItem {
-    var id: String = &quot;&quot;
+    var id: String = ""
     var order: Int = 0
-    var title: String = &quot;&quot;
+    var title: String = ""
     var completed: Bool = false
-    var url: String = &quot;&quot;
+    var url: String = ""
 
-    func serialize() -&gt; JSONDictionary {
+    func serialize() -> JSONDictionary {
         var result = JSONDictionary()
-        result[&quot;id&quot;] = id
-        result[&quot;order&quot;] = order
-        result[&quot;title&quot;] = title
-        result[&quot;completed&quot;] = completed
-        result[&quot;url&quot;] = url
+        result["id"] = id
+        result["order"] = order
+        result["title"] = title
+        result["completed"] = completed
+        result["url"] = url
         return result
     }
 }
@@ -224,7 +224,7 @@ private var _collection = [String: TodoItem]()
 Because Kitura is multithreaded, we need to be careful with writes to the shared object TodoCollection. We will handle writes synchronously using a Queue from KituraSys. You can create a queue using:
 
 ```swift
-let writingQueue = Queue(type: .SERIAL, label: &quot;Writing Queue&quot;)
+let writingQueue = Queue(type: .SERIAL, label: "Writing Queue")
 ```
 
 On iOS, Queues are created using NSOperationQueue. Since open source Swift does not yet have an implementation for NSOperations and NSoperationQueue, we directly make calls to the libDispatch library for handling synchronous and asynchronous operations. At this point, Kitura's threading model is simple. There is one thread continually listening for new connections; when a connection has been established, a thread is spawned to handle the ClientRequest. In the future, we expect to move to thread pooling.
@@ -232,7 +232,7 @@ On iOS, Queues are created using NSOperationQueue. Since open source Swift does 
 In the following code, we define a closure that modifies the collection and pass it to the synchronous queue:
 
 ```swift
-func add(title: String, order: Int, completed: Bool) -&gt; TodoItem {
+func add(title: String, order: Int, completed: Bool) -> TodoItem {
 
         var original: String
         original = String(self.idCounter)
@@ -241,7 +241,7 @@ func add(title: String, order: Int, completed: Bool) -&gt; TodoItem {
             order: order,
             title: title,
             completed: false,
-            url: self.baseURL + &quot;/&quot; + original
+            url: self.baseURL + "/" + original
         )
 
         writingQueue.queueSync() {
@@ -252,7 +252,7 @@ func add(title: String, order: Int, completed: Bool) -&gt; TodoItem {
 
         }
 
-        Log.info(&quot;Added \(title)&quot;)
+        Log.info("Added \(title)")
 
         return newItem
 
@@ -274,7 +274,7 @@ func delete(id: String) {
 The serialize function iterates through the List and converts the list of TodoItems to a list of Dictionaries:
 
 ```swift
-static func serialize(items: [TodoItem]) -&gt; [JSONDictionary] {
+static func serialize(items: [TodoItem]) -> [JSONDictionary] {
   return items.map { $0.serialize() }
 }
 ```
@@ -287,15 +287,15 @@ Add to your Controllers/App.swift file the following class definition:
 
 ```swift
 class AllRemoteOriginMiddleware: RouterMiddleware {
-    func handle(request: RouterRequest, response: RouterResponse, next: () -&gt; Void) {
-        response.setHeader(&quot;Access-Control-Allow-Origin&quot;, value: &quot;*&quot;)
-        response.setHeader(&quot;Access-Control-Allow-Headers&quot;, value: &quot;accept, content-type&quot;)
-        response.setHeader(&quot;Access-Control-Allow-Methods&quot;, value: &quot;GET,HEAD,POST,DELETE,OPTIONS,PUT&quot;)
+    func handle(request: RouterRequest, response: RouterResponse, next: () -> Void) {
+        response.setHeader("Access-Control-Allow-Origin", value: "*")
+        response.setHeader("Access-Control-Allow-Headers", value: "accept, content-type")
+        response.setHeader("Access-Control-Allow-Methods", value: "GET,HEAD,POST,DELETE,OPTIONS,PUT")
         next()
     }
 }
 
-router.use(&quot;/*&quot;, middleware: AllRemoteOriginMiddleware())
+router.use("/*", middleware: AllRemoteOriginMiddleware())
 ```
 
 We are currently working on getting a Build Script that will allow you to quickly deploy applications written with Kitura on Bluemix and other platforms. 
