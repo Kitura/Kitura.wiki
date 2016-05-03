@@ -18,8 +18,6 @@ Although the generation of XCode projects are almost perfect, Kitura uses C modu
 
 ## Develop iOS application and Kitura on the same workspace
 
-**Note, there seems to be many changes between Swift 3.0 and Swift 2.2 in regards to UIKit and other libraries one uses in iOS development.**
-
 1. Follow the above instructions for creating an XCode project for your Kitura-based backend application. ./TodoList-server.xcodeproj
 2. Create a new iOS project and sources in a new subdirectory ex. `client/TodoList-ios.xcodeproj`
 3. Create a new Xcode workspace in the root of your directory `./TodoList.xcworkspace` 
