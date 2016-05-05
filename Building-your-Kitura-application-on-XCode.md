@@ -2,8 +2,6 @@
 
 Currently, you can build Kitura-based applications in XCode. This gives you features such as debugging, autocompletion, and syntax checking. The Swift package manager has the ability to generate XCode projects by reading your Package.swift file. It will automatically set up several targets that will be built using XCode- note that when XCode builds the project it is not using `swift build` rather using its normal build process. 
 
-Although the generation of XCode projects are almost perfect, Kitura uses C module maps that try to locate C header files, http-parser.h and curl.h using relative paths. Homebrew is typically used to install these libraries, and they will be located at `/usr/local/include` and `/usr/local/lib`. We need to add some search paths to XCode so that it can find these files. 
-
 1. Install the 04-25 DEVELOPMENT snapshots of the Swift toolchain    
 2. Go to your project directory where you have your Package.swift file 
 3. Run `swift build --generate-xcodeproj .` 
