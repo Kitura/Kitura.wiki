@@ -2,13 +2,19 @@
 
 Currently, you can build Kitura-based applications in XCode. This gives you features such as debugging, autocompletion, and syntax checking. The Swift package manager has the ability to generate XCode projects by reading your Package.swift file. It will automatically set up several targets that will be built using XCode- note that when XCode builds the project it is not using `swift build` rather using its normal build process. 
 
-1. Install the 04-25 DEVELOPMENT snapshots of the Swift toolchain    
+1. Install the supported snapshot of the Swift toolchain    
 2. Go to your project directory where you have your Package.swift file 
-3. Run `swift build --generate-xcodeproj .` 
+3. Run `swift build -X`
 3. Open the generated project in XCode. Its name matches the name in the Package.swift file.
 4. Change the build scheme to your runnable executable (mine is TodoList). 
    By default it is the module of the same name which won't run.
 5. Run :)
+
+### Troubleshooting
+
+Seeing error `ld: library not found for -lCHttpParser for architecture x86_64` on build:
+
+To solve this, go to your build settings and add `$(SRCROOT)/.build/debug` to the `Library Search Paths` for the `KituraNet` and `Kitura` targets.
 
 ## Develop iOS application and Kitura on the same workspace
 
