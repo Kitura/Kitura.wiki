@@ -14,7 +14,7 @@ Currently, you can build Kitura-based applications in XCode. This gives you feat
 
 Seeing error `ld: library not found for -lCHttpParser for architecture x86_64` on build:
 
-To solve this, go to your build settings and add `$(SRCROOT)/.build/debug` to the `Library Search Paths` for the `KituraNet` and `Kitura` targets.
+To solve this, go to your build settings and add `$SRCROOT/.build/debug` to the `Library Search Paths` for the `KituraNet` and `Kitura` targets.
 
 ## Develop iOS application and Kitura on the same workspace
 
