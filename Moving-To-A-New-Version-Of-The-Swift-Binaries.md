@@ -10,8 +10,10 @@ This page document the steps the Kitura development team should follow when movi
 * You can then push those changes to a separate branch.
 * Your changes are now saved and can be pulled down to different VMs or systems.
 
-4) Once we can compile and execute the Kitura modules and test modules using the Swift binaries, then we can proceed to update the Docker image used for Travis CI builds (i.e. notify a developer that can update the Docker image and test the Travis CI builds).
+4) Update the binary version in [Kitura-Build](https://github.com/IBM-Swift/Kitura-Build) in `build_kitura_package.sh` on the develop branch.
 
-5) In addition, update the `vagrantfile` in Kitura.
+5) Once we can compile and execute the Kitura modules and test modules using the Swift binaries, then we can proceed to update the Docker image used for Travis CI builds (i.e. notify a developer that can update the Docker image and test the Travis CI builds).
 
-6) Update the statement regarding version in README.md.
+6) In addition, update the `vagrantfile` in Kitura.
+
+7) Update the statement regarding version in README.md.
