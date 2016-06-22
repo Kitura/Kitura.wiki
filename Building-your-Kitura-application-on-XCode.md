@@ -4,7 +4,7 @@ Currently, you can build Kitura-based applications in XCode. This gives you feat
 
 1. Install the supported snapshot of the Swift toolchain    
 2. Go to your project directory where you have your Package.swift file 
-3. Run `swift build -X`
+3. Run `swift package generate-xcodeproj`
 3. Open the generated project in XCode. Its name matches the name in the Package.swift file.
 4. Change the build scheme to your runnable executable (mine is TodoList). 
    By default it is the module of the same name which won't run.
