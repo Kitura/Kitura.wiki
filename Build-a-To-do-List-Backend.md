@@ -56,23 +56,22 @@ import PackageDescription
 let package = Package(
     name: "TodoList";,
     dependencies: [
-      .Package(url: "https://github.com/IBM-Swift/Kitura-router.git", majorVersion: 0),
-      .Package(url: "https://github.com/IBM-Swift/HeliumLogger.git", versions: Version(0,0,0)..<Version(0,1,0))
+      .Package(url: "https://github.com/IBM-Swift/Kitura.git", majorVersion: 0, minor 22),
+      .Package(url: "https://github.com/IBM-Swift/HeliumLogger.git", majorVersion: 0, minor 22)
     ]
 )
 ```
 
 4) Create a main.swift file:
 
-In order to use Kitura in your application, import the core modules in the Kitura project. Kitura is organized as a collection of several modules, which makes it highly extendable. For instance, KituraSys provides general-purpose utilities that are used by all the modules in the Kitura project, KituraNet provides an implementation of an HTTP Server, and KituraRouter provides support for parsing and matching regular expressions.
+In order to use Kitura in your application, import the core modules in the Kitura project. Kitura is organized as a collection of several modules, which makes it highly extendable. For instance, KituraNet provides an implementation of an HTTP Server, and Kitura provides support for higher level APIs and routing requests to handlers by matching regular expressions.
 
 ```swift
-import KituraRouter
+import Kitura
 import KituraNet
-import KituraSys
 ```
 
-In the main.swift file, we will set up the Kitura router as well as our collection of to-do items, then instruct the HTTPServer to listen to port 8090 for new connections.
+In the main.swift file, we will set up the Kitura router as well as our collection of to-do items, then instruct Kitura to listen to port 8090 for new connections.
 
 ```swift
 ///
@@ -106,9 +105,9 @@ Back on your main.swift file at the end, set up an HTTP server that listens to p
 ///
 /// Listen to port 8090
 ///
-let server = HttpServer.listen(8090, delegate: router)
+Kitura.addHTTPServer(onPort: 8090, with: router)
 
-Server.run()
+Kitura.run()
 ```
 
 5) Set up middleware to parse incoming JSON in the body of client requests in your App.swift file in setupRoutes:
@@ -129,7 +128,7 @@ router.get("/") {
 
     let json = JSON(TodoCollectionArray.serialize(todos.getAll()))
 
-    response.status(HttpStatusCode.OK).sendJson(json)
+    response.status(.OK).sendJson(json)
 
     next()
 }
@@ -160,12 +159,12 @@ router.post("/") {
 
                 let result = JSON(newItem.serialize())
 
-                response.status(HttpStatusCode.OK).sendJson(result)
+                response.status(.OK).sendJson(result)
 
             }
         } else {
             Log.warning("No body")
-            response.status(HttpStatusCode.BAD_REQUEST)
+            response.status(.badRequest)
         }
 
 }
@@ -224,10 +223,10 @@ private var _collection = [String: TodoItem]()
 Because Kitura is multithreaded, we need to be careful with writes to the shared object TodoCollection. We will handle writes synchronously using a Queue from KituraSys. You can create a queue using:
 
 ```swift
-let writingQueue = Queue(type: .SERIAL, label: "Writing Queue")
+let writingQueue = Queue(type: .serial, label: "Writing Queue")
 ```
 
-On iOS, Queues are created using NSOperationQueue. Since open source Swift does not yet have an implementation for NSOperations and NSoperationQueue, we directly make calls to the libDispatch library for handling synchronous and asynchronous operations. At this point, Kitura's threading model is simple. There is one thread continually listening for new connections; when a connection has been established, a thread is spawned to handle the ClientRequest. In the future, we expect to move to thread pooling.
+On iOS, Queues are created using NSOperationQueue. Since open source Swift does not yet have an implementation for NSOperations and NSoperationQueue, we directly make calls to the libDispatch library for handling synchronous and asynchronous operations. At this point, Kitura's threading model is simple. There is one thread continually listening for new connections; when a connection has been established, a block is placed on a parallel queue to handle the request.
 
 In the following code, we define a closure that modifies the collection and pass it to the synchronous queue:
 
@@ -244,7 +243,7 @@ func add(title: String, order: Int, completed: Bool) -> TodoItem {
             url: self.baseURL + "/" + original
         )
 
-        writingQueue.queueSync() {
+        writingQueue.enqueueSynchronously() {
 
             self.idCounter+=1
 
@@ -265,7 +264,7 @@ To delete objects that match an id:
 
 ```swift
 func delete(id: String) {
-        writingQueue.queueSync() {
+        writingQueue.enqueueSynchronously() {
             self._collection.removeValueForKey(id)
         }
 }
