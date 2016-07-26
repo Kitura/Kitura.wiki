@@ -98,7 +98,7 @@ Create a file called Controllers/App.swift. Here we will define function called 
 
 ```swift
 /// Call a helper function to create routes in App.swift
-setupRoutes( router, todos: todos )
+setupRoutes(router: router, todos: todos)
 ```
 
 Back on your main.swift file at the end, set up an HTTP server that listens to port 8090:
@@ -126,9 +126,9 @@ Kitura supports multiple HTTP method types such GET, POST, PUT, and DELETE. We m
 ```swift
 router.get("/") { request, response, next in
 
-    let json = JSON(TodoCollectionArray.serialize(todos.getAll()))
+    let json = JSON(TodoCollectionArray.serialize(items: todos.getAll()))
 
-    response.status(.OK).sendJson(json)
+    response.status(.OK).send(json: json)
 
     next()
 }
@@ -155,9 +155,9 @@ When the client needs to add a to-do list item, they add a JSON string to the bo
 
                 let newItem = todos.add(title, order: order, completed: completed)
 
-                let result = JSON(newItem.serialize())
+                let result = JSON(items: newItem.serialize())
 
-                response.status(.OK).sendJson(result)
+                response.status(.OK).send(json: result)
 
             default:
                 break
@@ -264,7 +264,7 @@ To delete objects that match an id:
 ```swift
 func delete(id: String) {
         writingQueue.enqueueSynchronously() {
-            self._collection.removeValueForKey(id)
+            self._collection.removeValue(forKey: id)
         }
 }
 ```
@@ -279,21 +279,19 @@ static func serialize(items: [TodoItem]) -> [JSONDictionary] {
 
 <h2>Enable cross-origin requests to your backend</h2>
 
-We will be using an existing front-end JavaScript app that is hosted at http://todobackend.com. Since that app needs to make requests to your backend that's running on a different domain, we need to enable cross origin requests. To do this, we add to the response headers for every route in our application to return the header Access-Control-Allow-Origin: *. Routing middleware serves this purpose well since we can intercept a request, add these headers, then hand it over to a handler that's registered for a particular route and method. Note the next() invocation. This is important so that other routing elements can be matched next.
+We will be using an existing front-end JavaScript app that is hosted at http://todobackend.com. Since that app needs to make requests to your backend that's running on a different domain, we need to enable cross origin requests. To do this, we will use the KituraCORS middleware.
 
-Add to your Controllers/App.swift file the following class definition:
+Add to your Controllers/App.swift file the following import:
 
 ```swift
-class AllRemoteOriginMiddleware: RouterMiddleware {
-    func handle(request: RouterRequest, response: RouterResponse, next: () -> Void) {
-        response.setHeader("Access-Control-Allow-Origin", value: "*")
-        response.setHeader("Access-Control-Allow-Headers", value: "accept, content-type")
-        response.setHeader("Access-Control-Allow-Methods", value: "GET,HEAD,POST,DELETE,OPTIONS,PUT")
-        next()
-    }
-}
+import KituraCORS
+```
 
-router.use("/*", middleware: AllRemoteOriginMiddleware())
+Then add the following to the setupRoutes function:
+
+```swift
+let options = Options(allowedHeaders: ["Accept", "Content-Type"])
+    router.all(middleware: CORS(options: options))
 ```
 
 We are currently working on getting a Build Script that will allow you to quickly deploy applications written with Kitura on Bluemix and other platforms. 
