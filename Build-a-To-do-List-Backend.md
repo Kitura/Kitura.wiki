@@ -57,7 +57,8 @@ let package = Package(
     name: "TodoList";,
     dependencies: [
       .Package(url: "https://github.com/IBM-Swift/Kitura.git", majorVersion: 0, minor 22),
-      .Package(url: "https://github.com/IBM-Swift/HeliumLogger.git", majorVersion: 0, minor 22)
+      .Package(url: "https://github.com/IBM-Swift/HeliumLogger.git", majorVersion: 0, minor 22),
+      .Package(url: "https://github.com/IBM-Swift/Kitura-CORS.git", majorVersion: 0, minor 22)
     ]
 )
 ```
@@ -68,24 +69,19 @@ In order to use Kitura in your application, import the core modules in the Kitur
 
 ```swift
 import Kitura
-import KituraNet
 ```
 
 In the main.swift file, we will set up the Kitura router as well as our collection of to-do items, then instruct Kitura to listen to port 8090 for new connections.
 
 ```swift
-///
 /// The Kitura router
-///
 let router = Router()
 ```
 
 We will store the to-do items in a shared resource DAO (Data Access Object) called 'todos'. The DAO will be a protocol for which more powerful databases could be supported in the future. In future blog posts, we will leverage Cloudant using this TodoCollection DAO.  
 
 ```swift
-///
 /// Setup the database
-///
 let todos: TodoCollection = TodoCollectionArray()
 ```
 
@@ -93,20 +89,17 @@ let todos: TodoCollection = TodoCollectionArray()
 Create a file called Controllers/App.swift. Here we will define function called setupRoutes that our main.swift file will call to set up our routes. We will pass the reference to the router and the data access object with this function:
 
 ```swift
-///
 /// Call a helper function to create routes in App.swift
-///
 setupRoutes( router, todos: todos )
 ```
 
 Back on your main.swift file at the end, set up an HTTP server that listens to port 8090:
 
 ```swift
-///
 /// Listen to port 8090
-///
 Kitura.addHTTPServer(onPort: 8090, with: router)
 
+/// Start running Kitura
 Kitura.run()
 ```
 
