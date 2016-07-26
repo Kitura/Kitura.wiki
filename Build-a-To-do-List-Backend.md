@@ -54,11 +54,11 @@ The <a href="https://github.com/apple/swift-package-manager">Swift Package Manag
 import PackageDescription
 
 let package = Package(
-    name: "TodoList";,
+    name: "TodoList",
     dependencies: [
-      .Package(url: "https://github.com/IBM-Swift/Kitura.git", majorVersion: 0, minor 22),
-      .Package(url: "https://github.com/IBM-Swift/HeliumLogger.git", majorVersion: 0, minor 22),
-      .Package(url: "https://github.com/IBM-Swift/Kitura-CORS.git", majorVersion: 0, minor 22)
+      .Package(url: "https://github.com/IBM-Swift/Kitura.git", majorVersion: 0, minor: 22),
+      .Package(url: "https://github.com/IBM-Swift/HeliumLogger.git", majorVersion: 0, minor: 12),
+      .Package(url: "https://github.com/IBM-Swift/Kitura-CORS.git", majorVersion: 0, minor: 22)
     ]
 )
 ```
@@ -69,9 +69,17 @@ In order to use Kitura in your application, import the core modules in the Kitur
 
 ```swift
 import Kitura
+import HeliumLogger
 ```
 
-In the main.swift file, we will set up the Kitura router as well as our collection of to-do items, then instruct Kitura to listen to port 8090 for new connections.
+In the main.swift file, we will set up the light weight HeliumLogger as our logger.
+
+```swift
+/// Setup the logger
+HeliumLogger.use()
+```
+
+In addition we will set up the Kitura router as well as our collection of to-do items, then instruct Kitura to listen to port 8090 for new connections.
 
 ```swift
 /// The Kitura router
@@ -106,7 +114,7 @@ Kitura.run()
 5) Set up middleware to parse incoming JSON in the body of client requests in your App.swift file in setupRoutes:
 
 ```swift
-router.use("/*", middleware: BodyParser())
+router.all(middleware: BodyParser())
 ```
 
 BodyParser gives routers the ability to parse the JSON message describing the title of the item and its position in the list.
@@ -116,8 +124,7 @@ BodyParser gives routers the ability to parse the JSON message describing the ti
 Kitura supports multiple HTTP method types such GET, POST, PUT, and DELETE. We match incoming requests on the regular expression `/`, and when this match is made, the supplied closure is invoked. The arguments entering the closure are the request, response, and next element. The request contains the header information and the body. The response object is used to serialize data, JSON, or plaintext out to the client. Content types can be specified here as well. The method 'next' is a closure that should be invoked at the end of your handler block. By invoking 'next,' the router will proceed to process the next element that matches the regular expression. If you want to ensure that no other matching routes are handled after the current route, omit the next() call.
 
 ```swift
-router.get("/") {
-   request, response, next in
+router.get("/") { request, response, next in
 
     let json = JSON(TodoCollectionArray.serialize(todos.getAll()))
 
@@ -134,15 +141,13 @@ In this code segment, the library SwiftyJSON is used to convert the Dictionary r
 When the client needs to add a to-do list item, they add a JSON string to the body of the request, which describes the title of the item, the order (position) in the list where it needs to be inserted, and whether the task has been completed or not. Therefore, in the handler we parse the JSON message and get each of the fields:
 
 ```swift
-///
-/// Add a to-do list item
-///
-router.post("/") {
-    request, response, next in
+    /// Add a to-do list item
+    router.post("/") { request, response, next in
 
-    if let body = request.body {
+        if let body = request.body {
 
-            if let json = body.asJson() {
+            switch(body) {
+            case .json(let json):
 
                 let title = json["title"].stringValue
                 let order = json["order"].intValue
@@ -154,13 +159,14 @@ router.post("/") {
 
                 response.status(.OK).sendJson(result)
 
+            default:
+                break
             }
         } else {
             Log.warning("No body")
             response.status(.badRequest)
         }
-
-}
+    }
 ```
 
 In the above code, request.body returns the body of the request as an Optional. If the Optional is nil, we return a Bad Request response. If the body exists, we attempt to parse the JSON; if successful, we use the DAO to write the item to the database and return the TodoItem of the newly created item back to the client.
