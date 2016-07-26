@@ -9,17 +9,26 @@
 2. When setting up this file you'll want to add `@testable import <module-name>` for each of the modules you want to test. (Note the `@testable` keyword allows you to call internal methods in your tests)
 3. Create your testing class as a subclass of `XCTestCase`
 4. Create each test case as a different function within the testing class. Note that each function must begin with the string "test". You can use [Apple's guide](https://developer.apple.com/library/mac/documentation/DeveloperTools/Conceptual/testing_with_xcode/chapters/04-writing_tests.html) for tips on how to make good test cases.
-5. For Linux compatibility, you will need to add an additional variable to your test class named `allTests` which has the signature `static var allTests : [(String, TestNSURL -> () throws -> Void)]`. This should hold an array of tuples matching a string name to the function name for each test case.
+5. For Linux compatibility, you will need to add an additional class variable to your test class named `allTests` which has the signature:
+```swift
+static var allTests : [(String, (MyModuleTests) -> () throws -> Void)]
+```
+This should hold an array of tuples matching a string name to the function name for each test case.
 
 # Creating Test Main (Linux only)
 1. Inside your `Tests` directory, create a new file called `LinuxMain.swift`.
 2. In this file import all your test modules. The names of the test modules are `<folder-name>test`.
 3. Import `XCTest` as well
-4. Initiate XCTMain with an array of instances of all your XCTest classes. Ex. `XCTMain([
-    TestClass1(), TestClass2])`
+4. Invoke XCTMain with an array as follows:
+```swift
+XCTMain([
+           testCase(TestClass1.allTests),
+           testCase(TestClass2.allTests)
+        ])
+```
 
 # Run Tests
-1. In your projects root directory run the command `swift test`.
+1. In your projects root directory run the command `swift test` after having built them using `swift build`.
 
 # Example Test File
 
@@ -27,7 +36,7 @@
 @testable import MyModule
 
 class MyModuleTests: XCTestCase {
-    var allTests : [(String, () throws -> Void)] {
+    static var allTests : [(String, (MyModuleTests) -> () throws -> Void)] {
         return [
             ("testAsserts", testAsserts)
         ]
