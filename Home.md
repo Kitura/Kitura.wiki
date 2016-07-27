@@ -11,6 +11,7 @@
  - [Expose Kitura's Port in Docker Container to Host Machine](https://github.com/IBM-Swift/Kitura/wiki/Expose-Kitura's-Port-in-Docker-Container-to-Host-Machine)
  - [Leverage Docker For Your Development Environment Setup](https://github.com/IBM-Swift/Kitura/wiki/Leverage-Docker-For-Your-Development-Environment-Setup)
  - [Special Types of Response Handlers](https://github.com/IBM-Swift/Kitura/wiki/Special-Types-of-Response-Handlers)
+ - [Parsing Requests](https://github.com/IBM-Swift/Kitura/wiki/Parsing-Requests)
 
 3. **DevOps**
 
