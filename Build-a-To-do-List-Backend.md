@@ -72,6 +72,16 @@ import Kitura
 import HeliumLogger
 ```
 
+To make it easier at this time to overcome differences between Swift on MacOS and Linux we'll add the following to main.swift:
+
+```swift
+#if os(Linux)
+    typealias JSONDictionary = Dictionary<String, Any>
+#else
+    typealias JSONDictionary = Dictionary<String, AnyObject>
+#endif
+```
+
 In the main.swift file, we will set up the light weight HeliumLogger as our logger.
 
 ```swift
@@ -114,7 +124,13 @@ Kitura.run()
 5) Set up middleware to parse incoming JSON in the body of client requests in your App.swift file in setupRoutes:
 
 ```swift
-router.all(middleware: BodyParser())
+import Kitura
+import LoggerAPI
+import SwiftyJSON
+
+func setupRoutes( router: Router, todos: TodoCollection ) {
+    router.all(middleware: BodyParser())
+}
 ```
 
 BodyParser gives routers the ability to parse the JSON message describing the title of the item and its position in the list.
@@ -166,6 +182,7 @@ When the client needs to add a to-do list item, they add a JSON string to the bo
             Log.warning("No body")
             response.status(.badRequest)
         }
+        next()
     }
 ```
 
@@ -211,18 +228,35 @@ struct TodoItem {
 
 10) Implement the TodoCollection DAO in Models/TodoCollectionArray.swift
 
-For our implementation, we will not be using a database or in-memory database. We have libraries for integration with <a href="https://github.com/IBM-Swift/Kitura-redis" target="_blank">Redis</a> and <a href="https://github.com/IBM-Swift/Kitura-CouchDB" target="_blank">CouchDB</a>.
-
-Instead, we will store the items in a Dictionary in memory.
+Start by adding the following:
 
 ```swift
-private var _collection = [String: TodoItem]()
+import KituraSys
+import LoggerAPI
+
+class TodoCollectionArray: TodoCollection {
+}
+```
+
+For our implementation, we will not be using a database or in-memory database. We have libraries for integration with <a href="https://github.com/IBM-Swift/Kitura-redis" target="_blank">Redis</a> and <a href="https://github.com/IBM-Swift/Kitura-CouchDB" target="_blank">CouchDB</a>.
+
+Instead, we will store the items in a Dictionary in memory and have a counter for the next key:
+
+```swift
+    private var _collection = [String: TodoItem]()
+    private var idCounter = 1
+```
+
+Added TodoItems have a field in them that contains the URL of the item. For cases where TodoList is deployed behind a reverse proxy, we need to specify our base URL as follows (in this example the TodoList server is running locally):
+
+```swift
+    private let baseURL = "http://localhost:8090"
 ```
 
 Because Kitura is multithreaded, we need to be careful with writes to the shared object TodoCollection. We will handle writes synchronously using a Queue from KituraSys. You can create a queue using:
 
 ```swift
-let writingQueue = Queue(type: .serial, label: "Writing Queue")
+    let writingQueue = Queue(type: .serial, label: "Writing Queue")
 ```
 
 On iOS, Queues are created using NSOperationQueue. Since open source Swift does not yet have an implementation for NSOperations and NSoperationQueue, we directly make calls to the libDispatch library for handling synchronous and asynchronous operations. At this point, Kitura's threading model is simple. There is one thread continually listening for new connections; when a connection has been established, a block is placed on a parallel queue to handle the request.
@@ -230,7 +264,7 @@ On iOS, Queues are created using NSOperationQueue. Since open source Swift does 
 In the following code, we define a closure that modifies the collection and pass it to the synchronous queue:
 
 ```swift
-func add(title: String, order: Int, completed: Bool) -> TodoItem {
+    func add(title: String, order: Int, completed: Bool) -> TodoItem {
 
         var original: String
         original = String(self.idCounter)
@@ -259,22 +293,20 @@ func add(title: String, order: Int, completed: Bool) -> TodoItem {
 
 After executing that code, we return the TodoItem of the post that was created so that it can be serialized as JSON and sent back to the client.
 
-To delete objects that match an id:
-
-```swift
-func delete(id: String) {
-        writingQueue.enqueueSynchronously() {
-            self._collection.removeValue(forKey: id)
-        }
-}
-```
-
 The serialize function iterates through the List and converts the list of TodoItems to a list of Dictionaries:
 
 ```swift
-static func serialize(items: [TodoItem]) -> [JSONDictionary] {
-  return items.map { $0.serialize() }
-}
+    static func serialize(items: [TodoItem]) -> [JSONDictionary] {
+        return items.map { $0.serialize() }
+    }
+```
+
+In addition we add a function to return an array of all of the TodoItems:
+
+```swift
+    func getAll() -> [TodoItem] {
+        return _collection.flatMap { (key: String, value: TodoItem) in return value }
+    }
 ```
 
 <h2>Enable cross-origin requests to your backend</h2>
@@ -310,11 +342,48 @@ When this is done, you should have a to-do list that looks like this:
 
 <a href="https://developer.ibm.com/swift/wp-content/uploads/sites/69/2016/02/todo-website.png"><img src="https://developer.ibm.com/swift/wp-content/uploads/sites/69/2016/02/todo-website-1024x780.png" alt="todo-website" width="980" height="746" class="alignnone size-large wp-image-1137" /></a>
 
+<h2>Add support for deleting items</h2>
+
+1) Create a route to delete a to-do list item:
+
+When the client wants to delete a to-do list item, they send an HTTP Delete request with the URL of the item. As such we need to get the item's id from the path of the URL. Add code that handle the delete request to the App.swift file at the end of the setupRoutes function
+
+```swift
+    /// Delete a to-do list item
+    router.delete("/:id") { request, response, next in
+        if let id = request.parameters["id"] {
+            todos.delete(id: id)
+            response.status(.noContent)
+        }
+        else {
+            Log.warning("No id")
+            response.status(.badRequest)
+        }
+        next()
+    }
+```
+
+2) Update the DAO protocol in Models/TodoCollection.swift, by adding the following to the TodoCollection protocol:
+
+```swift
+    func delete(id: String)
+```
+
+3) Update the TodoCollection DAO in Models/TodoCollectionArray.swift, by adding a function that deletes objects that match an id:
+
+```swift
+    func delete(id: String) {
+        writingQueue.enqueueSynchronously() {
+            self._collection.removeValue(forKey: id)
+        }
+    }
+```
+
 <h2>Next steps...</h2>
 
 This concludes this tutorial. Keep in mind that Kitura is under active development. If you want to continue with this application, the next steps are to:
 
 <ol>
 <li>Add support for editing existing items</li>
-<li>Add support for deleting items</li>
+<li>Add support for deleting rapidly all of the items</li>
 </ol>
