@@ -5,7 +5,7 @@
  - Roadmap
 
 2. **Tutorials**
- - [Setting up your project in XCode](https://github.com/IBM-Swift/Kitura/wiki/Building-your-Kitura-application-on-XCode)
+ - [Setting up your project in Xcode](https://github.com/IBM-Swift/Kitura/wiki/Building-your-Kitura-application-in-Xcode)
  - [Learn to Build a To-Do List backend](https://github.com/IBM-Swift/Kitura/wiki/Build-a-To-do-List-Backend)
  - [Testing your Kitura Apps](https://github.com/IBM-Swift/Kitura/wiki/Testing-your-Kitura-Apps)
  - [Expose Kitura's Port in Docker Container to Host Machine](https://github.com/IBM-Swift/Kitura/wiki/Expose-Kitura's-Port-in-Docker-Container-to-Host-Machine)
