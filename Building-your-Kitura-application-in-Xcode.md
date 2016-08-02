@@ -16,7 +16,7 @@ Swift Package Manager can generate an Xcode project for you by reading your proj
 
 Seeing error `ld: library not found for -lCHTTPParser for architecture x86_64` on build:
 
-To solve this, go to your project's build settings and add `$SRCROOT/.build/debug` to the `Library Search Paths` for the `KituraNet` and `Kitura` targets.
+To solve this, go to your project's build settings and add `$SRCROOT/.build/debug` to the `Library Search Paths` for the `KituraNet` and `Kitura` targets, then Clean and Build.
 
 ## Develop iOS application and Kitura on the same workspace
 
