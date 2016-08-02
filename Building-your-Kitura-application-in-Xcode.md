@@ -14,7 +14,7 @@ Swift Package Manager can generate an Xcode project for you by reading your proj
 
 ### Troubleshooting
 
-Seeing error `ld: library not found for -lCHttpParser for architecture x86_64` on build:
+Seeing error `ld: library not found for -lCHTTPParser for architecture x86_64` on build:
 
 To solve this, go to your project's build settings and add `$SRCROOT/.build/debug` to the `Library Search Paths` for the `KituraNet` and `Kitura` targets.
 
