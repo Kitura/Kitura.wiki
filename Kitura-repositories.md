@@ -10,7 +10,6 @@ Core repositories:
 Sample applications:
 
 * https://github.com/IBM-Swift/Kitura-Sample
-* https://github.com/IBM-Swift/Kitura-HelloWorld
 
 Logging:
 
