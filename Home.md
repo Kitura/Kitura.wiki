@@ -1,10 +1,7 @@
 **Welcome to the Kitura wiki!**
 
 ##Table of Contents:
-1. **Introduction**
- - Roadmap
-
-2. **Tutorials**
+1. **Tutorials**
  - [Setting up your project in Xcode](https://github.com/IBM-Swift/Kitura/wiki/Building-your-Kitura-application-in-Xcode)
  - [Learn to Build a To-Do List backend](https://github.com/IBM-Swift/Kitura/wiki/Build-a-To-do-List-Backend)
  - [Testing your Kitura Apps](https://github.com/IBM-Swift/Kitura/wiki/Testing-your-Kitura-Apps)
@@ -13,11 +10,6 @@
  - [Special Types of Response Handlers](https://github.com/IBM-Swift/Kitura/wiki/Special-Types-of-Response-Handlers)
  - [Parsing Requests](https://github.com/IBM-Swift/Kitura/wiki/Parsing-Requests)
 
-3. **DevOps**
+2. **DevOps**
 
  - [Moving to a New Version of the Swift Binaries](https://github.com/IBM-Swift/Kitura/wiki/Moving-To-A-New-Version-Of-The-Swift-Binaries)
-
-4. **Performance/Scalability**
-
-5. **Security**
-
