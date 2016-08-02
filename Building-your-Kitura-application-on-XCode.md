@@ -1,11 +1,11 @@
-## Setting up an XCode project for your Kitura application 
+## Setting up an Xcode project for your Kitura application 
 
-Currently, you can build Kitura-based applications in XCode. This gives you features such as debugging, autocompletion, and syntax checking. The Swift package manager has the ability to generate XCode projects by reading your Package.swift file. It will automatically set up several targets that will be built using XCode- note that when XCode builds the project it is not using `swift build` rather using its normal build process. 
+Currently, you can build Kitura-based applications in Xcode. This gives you features such as debugging, autocompletion, and syntax checking. The Swift package manager has the ability to generate Xcode projects by reading your Package.swift file. It will automatically set up several targets that will be built using Xcode- note that when Xcode builds the project it is not using `swift build` rather using its normal build process. 
 
 1. Install the supported snapshot of the Swift toolchain    
 2. Go to your project directory where you have your Package.swift file 
 3. Run `swift package generate-xcodeproj`
-3. Open the generated project in XCode. Its name matches the name in the Package.swift file.
+3. Open the generated project in Xcode. Its name matches the name in the Package.swift file.
 4. Change the build scheme to your runnable executable (mine is TodoList). 
    By default it is the module of the same name which won't run.
 5. Run :)
@@ -18,7 +18,7 @@ To solve this, go to your build settings and add `$SRCROOT/.build/debug` to the 
 
 ## Develop iOS application and Kitura on the same workspace
 
-1. Follow the above instructions for creating an XCode project for your Kitura-based backend application. ./TodoList-server.xcodeproj
+1. Follow the above instructions for creating an Xcode project for your Kitura-based backend application. ./TodoList-server.xcodeproj
 2. Create a new iOS project and sources in a new subdirectory ex. `client/TodoList-ios.xcodeproj`
 3. Create a new Xcode workspace in the root of your directory `./TodoList.xcworkspace` 
 4. Open up finder and drag and drop your TodoList-server.xcodeproj and TodoList-ios.xcodeproj to your workspace.
