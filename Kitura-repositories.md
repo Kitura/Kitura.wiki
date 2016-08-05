@@ -22,7 +22,6 @@ Credentials:
 * https://github.com/IBM-Swift/Kitura-Credentials-Sample
 * https://github.com/IBM-Swift/Kitura-CredentialsHTTP
 * https://github.com/IBM-Swift/Kitura-CredentialsGoogle
-* https://github.com/IBM-Swift/Kitura-CredentialsGoogleToken
 * https://github.com/IBM-Swift/Kitura-CredentialsFacebook
 * https://github.com/IBM-Swift/Kitura-CredentialsFacebookToken
 
