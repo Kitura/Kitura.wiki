@@ -23,7 +23,6 @@ Credentials:
 * https://github.com/IBM-Swift/Kitura-CredentialsHTTP
 * https://github.com/IBM-Swift/Kitura-CredentialsGoogle
 * https://github.com/IBM-Swift/Kitura-CredentialsFacebook
-* https://github.com/IBM-Swift/Kitura-CredentialsFacebookToken
 
 Sessions:
 
@@ -49,4 +48,8 @@ Middlewares:
 * https://github.com/IBM-Swift/Kitura-ResponseTime
 * https://github.com/IBM-Swift/Kitura-Cache
 * https://github.com/IBM-Swift/Kitura-Compression
+
+Experimental:
+
+* https://github.com/IBM-Swift/Swift-Kuery [WIP]
 * https://github.com/IBM-Swift/Kitura-Request [WIP]
