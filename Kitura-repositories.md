@@ -44,7 +44,7 @@ Templating:
 
 Middlewares:
 
-* https://github.com/IBM-Swift/Kitura-CORS [WIP]
+* https://github.com/IBM-Swift/Kitura-CORS
 * https://github.com/IBM-Swift/Kitura-CSRF
 * https://github.com/IBM-Swift/Kitura-ResponseTime
 * https://github.com/IBM-Swift/Kitura-Cache
