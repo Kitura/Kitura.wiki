@@ -9,6 +9,7 @@
  - [Leverage Docker For Your Development Environment Setup](https://github.com/IBM-Swift/Kitura/wiki/Leverage-Docker-For-Your-Development-Environment-Setup)
  - [Special Types of Response Handlers](https://github.com/IBM-Swift/Kitura/wiki/Special-Types-of-Response-Handlers)
  - [Parsing Requests](https://github.com/IBM-Swift/Kitura/wiki/Parsing-Requests)
+ - [Adding User Authentication via Kitura Credentials](https://github.com/IBM-Swift/Kitura/wiki/Adding-User-Authentication-via-Kitura-Credentials)
 
 2. **DevOps**
 
