@@ -1,6 +1,6 @@
 You can save user session data in your Kitura app by using the `Kitura-Session` middleware. In this tutorial, we will be storing an email address in our session and destroying our session data to emulate logging in and out of a website.
 
-How to setup Kitura-session
+How to setup Kitura-Session
 -
 
 Before being abe to create sessions, you must have the `Kitura-Session` dependency added in your `Package.swift` file: 
