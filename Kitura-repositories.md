@@ -5,7 +5,7 @@ Core repositories:
 * https://github.com/IBM-Swift/Kitura
 * https://github.com/IBM-Swift/Kitura-net
 * https://github.com/IBM-Swift/Kitura-sys
-* https://github.com/IBM-Swift/Kitura-Build
+* https://github.com/IBM-Swift/Package-Builder
 * https://github.com/IBM-Swift/SwiftyJSON
 
 Sample applications:
