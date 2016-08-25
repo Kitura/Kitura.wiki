@@ -10,6 +10,7 @@
  - [Special Types of Response Handlers](https://github.com/IBM-Swift/Kitura/wiki/Special-Types-of-Response-Handlers)
  - [Parsing Requests](https://github.com/IBM-Swift/Kitura/wiki/Parsing-Requests)
  - [Adding User Authentication via Kitura Credentials](https://github.com/IBM-Swift/Kitura/wiki/Adding-User-Authentication-via-Kitura-Credentials)
+ - [Adding Sessions with Kitura-Session](https://github.com/IBM-Swift/Kitura/wiki/Adding-sessions-with-KituraSession)
 
 2. **DevOps**
 
