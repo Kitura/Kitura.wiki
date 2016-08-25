@@ -1,50 +1,51 @@
-You can add session data to your Kitura app via Kitura-Session. In this example, we will be storing email data in our session and destroying our session data to emulate logging in and out of a website.
+You can save user session data in your Kitura app by using the `Kitura-Session` middleware. In this tutorial, we will be storing an email address in our session and destroying our session data to emulate logging in and out of a website.
 
 How to setup Kitura-session
 -
 
-Before being abe to create sessions, you must have the KituraSession dependency added in your `Package.swift` file: 
+Before being abe to create sessions, you must have the `Kitura-Session` dependency added in your `Package.swift` file: 
 
 `.Package(url: "https://github.com/IBM-Swift/Kitura-Session.git", majorVersion: 0, minor: 26),`
 
 >Hint: If you have already built your app you will need to generate a new xcodeproj in order to use `import KituraSession`
 
-
 To integrate sessions in your Kitura app, you will need the following imports:
 
-```
+```swift
 import Foundation
 import KituraSession
 import SwiftyJSON
 ```
-Next you want your Kitura router to use the session middleware and have the ability to store the current session in a variable:
 
-```
-//Where we will store the current session data
+Next, you want your Kitura router to use the session middleware and have the ability to store the current session in a variable:
+
+```swift
+// Where we will store the current session data
 var sess: SessionState?
 
-//Initialising our KituraSession
+// Initialising our KituraSession
 let session = Session(secret: "kitura_session")
 
 router.all(middleware: session)
 ```
 
-We will be adding two routers:`/` and `/login`
+We will be adding two routes: `/` and `/login`
 
-#Creating session data
+# Creating session data
 
 Starting with the `/login` router, which is where we will be getting the `POST` data from the login: 
 
-```
+```swift
 router.post("/login") {
 	request, response, next in
 	
 	//Get current session 
 	sess = request.session
 ```
+
 In order to get the data from the request we must add another middleware:
 
-```
+```swift
 router.all(middleware: session)
 
 router.all(middleware: BodyParser())
@@ -52,8 +53,8 @@ router.all(middleware: BodyParser())
 
 Kitura can get both urlEncoded and JSON data usign the `BodyParser()` middleware:
 
-```
-	var maybeEmail: String?
+```swift
+    var maybeEmail: String?
     
     switch request.body {
     case .urlEncoded(let params)?:
@@ -64,13 +65,13 @@ Kitura can get both urlEncoded and JSON data usign the `BodyParser()` middleware
     }
 ```
 
-Next we will
+Next we will:
 
 - add the email value to our session
 	- In order to add the value we must convert to JSON format 
 - respond back to the client:
 
-```
+```swift
 	if let email = maybeEmail, let sess = sess {
         sess["email"] = JSON(email)
         try response.send("done").end()
@@ -78,9 +79,9 @@ Next we will
 }
 ```
 -
-Now we can add our router for `"/"` :
+Now we can add our route for `"/"` :
 
-```
+```swift
 router.get("/") {
 	request, response, next in
 	
@@ -102,7 +103,7 @@ Once we have set that up we can create some basic HTML and jQuery to use what we
 
 Our `login.html` will look something like this:
 
-```
+```html
 <script src="//ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js"></script>
     <script>
         $(document).ready(function(){
@@ -148,13 +149,13 @@ Next:
 
 -
 
-#Destroying session data
+# Destroying session data
 
-We are going to add another router for `/logout` now so we can destory all our session data.
+We are going to add another route for `/logout` now, so we can destroy all our session data.
 
 Destroying session data is very simple:
 
-```
+```swift
 router.post("/logout") {
     request, response, next in
     
@@ -174,7 +175,7 @@ And that's it for removing the data from our session.
 
 To be able to destroy our data in this example we are going to have to modify our `index.html` to actually use this, it will end up looking something like this:
 
-```
+```html
 <script src="//ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js"></script>
 <script>
 	$(document).ready(function(){
@@ -192,7 +193,7 @@ To be able to destroy our data in this example we are going to have to modify ou
 
 And the html:
 
-```
+```html
 <h1>Your profile</h1>
 <input type="button" value="Logout" id="submit">
 ```
@@ -203,7 +204,7 @@ Clicking on the button will destroy the session data and take us back to the log
 
 To customize your session you will have to add some extra values when you create your session:
 
-```
+```swift
 public init(secret: String, cookie: [CookieParameter]?=nil, store: Store?=nil)
 ```
 
