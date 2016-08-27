@@ -50,6 +50,10 @@ Middlewares:
 * https://github.com/IBM-Swift/Kitura-Cache
 * https://github.com/IBM-Swift/Kitura-Compression
 
+Bridging:
+
+* https://github.com/IBM-Swift/Bridging
+
 Experimental:
 
 * https://github.com/IBM-Swift/Swift-Kuery [WIP]
