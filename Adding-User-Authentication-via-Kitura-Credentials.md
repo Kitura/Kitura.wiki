@@ -2,19 +2,12 @@ You can add user authentication to your Kitura app via [Kitura-Credentials](http
 
 # How to setup Kitura-Credentials for user authentication
 
-To integrate Kitura-Credentials with your Kitura app, you must first setup session ([Kitura-Session](https://github.com/IBM-Swift/Kitura-Session)) support for Kitura:
+To integrate Kitura-Credentials with your Kitura app, first setup Kitura:
 
 ```swift
 import Kitura
-import KituraSession
 
 let router = Router()
-
-// using in-memory session in this example; can also use other session stores
-let session = Session(secret: "session_secret")
-
-// configure Kitura router to use session
-router.all(middleware: session)
 ```
 
 Next, instantiate the Credentials framework:
@@ -30,24 +23,35 @@ Then, configure the Credentials plugin you want to use and then register it with
 ## Example - Facebook Login
 The [Kitura-CredentialsFacebook](https://github.com/IBM-Swift/Kitura-CredentialsFacebook) plugin supports Facebook login for both web-based and token flows. This guide assumes that you have registered your app with Facebook and have enabled Facebook Login in your app and is attempting to use the web-based OAuth flow to authenticate users against Facebook.
 
-To use the Kitura-CredentialsFacebook web-based flow, configure the plugin:
+To use the Kitura-CredentialsFacebook web-based flow, first setup session:
 
 ```swift
 // previous steps omitted for brevity
 
+import KituraSession
+
+// using in-memory session in this example; can also use other session stores
+let session = Session(secret: "session_secret")
+
+// configure Kitura router to use session
+router.all(middleware: session)
+```
+
+Then, configure the plugin:
+
+```swift
 import CredentialsFacebook
 
 let fbCredentials = CredentialsFacebook(clientId: "<your-app-id>", clientSecret: "<your-app-secret>", callbackUrl: “<your-app-domain>/login/facebook/callback”)
-
 ```
 
-Then, register the plugin with the Credentials framework:
+Next, register the plugin with the Credentials framework:
 
 ```swift
 credentials.register(plugin: fbCredentials)
 ```
 
-Next, set up endpoints on your server for handling user authentication:
+Lastly, set up endpoints on your server for handling user authentication:
 
 ```swift
 // Endpoint for starting the OAuth login flow
