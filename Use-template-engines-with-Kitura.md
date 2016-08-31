@@ -18,3 +18,5 @@ Kitura is a modular framework &mdash; it means that by default you get only basi
 ```
 
 >Tip: If you generated your Xcode project previously, you have to regenerate it once you add a new dependency so Xcode will be aware of the added dependency.
+
+# Add your template files to your Kitura app
