@@ -3,6 +3,14 @@ You can use template engines integrated with Kitura to generate the responses yo
 # Supported template systems
 Currently, [Mustache](https://mustache.github.io) and [Stencil](https://github.com/kylef/Stencil) template systems are integrated with Kitura. However, Mustache is only supported on macOS and Stencil is only supported with snapshot `DEVELOPMENT-SNAPSHOT-2016-05-03-a`. We hope that after Swift 3.0 stabilizes and is released, we will have these template engines supported on both platforms with Swift 3.0 release.
 
+# Kitura Template Engines
+Template systems like [Mustache](https://mustache.github.io) are integrated with Kitura by the means of _Kitura template engines_. Kitura template engines are classes that implement _TemplateEngine_ protocol from [Kitura-TemplateEngine package](https://github.com/IBM-Swift/Kitura-TemplateEngine/blob/master/Sources/KituraTemplateEngine/TemplateEngine.swift). Currently, two template engines exist:
+
+1. [Kitura-MustacheTemplateEngine](https://github.com/IBM-Swift/Kitura-MustacheTemplateEngine), supported on OS X only.
+2. [Kitura-StencilTemplateEngine](https://github.com/IBM-Swift/Kitura-StencilTemplateEngine), supported with snapshot `DEVELOPMENT-SNAPSHOT-2016-05-03-a` only.
+
+You can provide your own Kitura template engine by implementing _TemplateEngine_ protocol from [Kitura-TemplateEngine package](https://github.com/IBM-Swift/Kitura-TemplateEngine/blob/master/Sources/KituraTemplateEngine/TemplateEngine.swift).
+ 
 # Adding a template engine to your Kitura app 
 Kitura is a modular framework &mdash; it means that by default you get only basic HTTP functionality, like routing, handling parameters, parsing request body, etc. Apart from the basics, you only get the functionality you need by specifying additional packages in your `Package.swift`. So to use a template engine, you have to specify dependencies on the template engine(s) you want to use in your `Package.swift`, e.g:
 ```swift
