@@ -67,7 +67,7 @@ Your beard trimmer will arrive on Sep 8, 2016.
 >
 Well, on Sep 11, 2016 because of a Martian attack.
 
-Note how `context` of the template is defined. The context contains values for Mustache _tags_ `name`, `date`, `realDate`, `late` and for [GRMustache.swift](https://github.com/groue/GRMustache.swift) _filter_ `format`.
+Note how the `context` of the template is defined. The context contains values for [Mustache](https://mustache.github.io) _tags_ `name`, `date`, `realDate`, `late` and for [GRMustache.swift](https://github.com/groue/GRMustache.swift) _filter_ `format`.
 
 # Work with multiple template engines
 You can use templates from multiple template systems in your Kitura app. Kitura will know which template engine to use with which template file by file extensions. E.g., the extension for `GRMustache.swift` is `.mustache` and for `Stencil` is `.stencil`.
