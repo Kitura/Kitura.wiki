@@ -92,7 +92,7 @@ For example, after you set [GRMustache.swift](https://github.com/groue/GRMustach
 router.setDefault(templateEngine: MustacheTemplateEngine())
 ```
 
-You can render `document.mustache` by specifying the name of the file without the extension:
+You can render `document.mustache` by specifying the name of the file without extension:
 ```swift
 response.render("document", context: context).
 ```
