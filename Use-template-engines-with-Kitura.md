@@ -11,7 +11,7 @@ Template systems like [Mustache](https://mustache.github.io) are integrated with
 
 You can provide your own Kitura template engine by implementing _TemplateEngine_ protocol from [Kitura-TemplateEngine package](https://github.com/IBM-Swift/Kitura-TemplateEngine/blob/master/Sources/KituraTemplateEngine/TemplateEngine.swift).
  
-# Adding a template engine to your Kitura app 
+# Add a template engine to your Kitura app 
 Kitura is a modular framework &mdash; it means that by default you get only basic HTTP functionality, like routing, handling parameters, parsing request body, etc. Apart from the basics, you only get the functionality you need by specifying additional packages in your `Package.swift`. So to use a template engine, you have to specify dependencies on the template engine(s) you want to use in your `Package.swift`, e.g:
 ```swift
 .Package(url: "https://github.com/IBM-Swift/Kitura-MustacheTemplateEngine.git", majorVersion: 0, minor: 28)
@@ -36,7 +36,7 @@ Well, on {{format(realDate)}} because of a Martian attack.
 
 You should put your template files in a _views directory_ which should be known known to _Kitura Router_. By default, _Kitura Router_ looks for `Views` directory in the directory `Kitura` runs. You can change the _views directory_ per `Router` instance by setting `Router.viewsPath` variable.
 
-# Rendering a template
+# Render a template
 You can render a template by calling `RouterResponse.render(_:context)` function. Example code for the template above:
 
 ```swift
