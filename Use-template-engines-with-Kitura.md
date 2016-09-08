@@ -36,6 +36,8 @@ Well, on {{format(realDate)}} because of a Martian attack.
 
 You should put your template files in a _views directory_ which should be known known to _Kitura Router_. By default, _Kitura Router_ looks for `Views` directory in the directory `Kitura` runs. You can change the _views directory_ per `Router` instance by setting `Router.viewsPath` variable.
 
+# Register a template engine with a Router instance
+
 # Render a template
 You can render a template by calling `RouterResponse.render(_:context)` function. Example code for the template above:
 
@@ -71,3 +73,5 @@ Note how the `context` of the template is defined. The context contains values f
 
 # Work with multiple template engines
 You can use templates from multiple template systems in your Kitura app. Kitura will know which template engine to use with which template file by file extensions. E.g., the extension for `GRMustache.swift` is `.mustache` and for `Stencil` is `.stencil`. (The extension of a template engine is defined by `fileExtension` property of [TemplateEngine protocol](https://github.com/IBM-Swift/Kitura-TemplateEngine/blob/master/Sources/KituraTemplateEngine/TemplateEngine.swift))
+
+# Set a default template engine
