@@ -85,8 +85,8 @@ Note how the `context` of the template is defined. The context contains values f
 # Work with multiple template engines
 You can use templates from multiple template engines in your Kitura app. Kitura Router will know which template engine to use with a particular template file by the extension of the file. E.g., the extension for [Kitura-MustacheTemplateEngine](https://github.com/IBM-Swift/Kitura-MustacheTemplateEngine) is `.mustache` and for [Kitura-StencilTemplateEngine](https://github.com/IBM-Swift/Kitura-StencilTemplateEngine) is `.stencil`. (The extension of a template engine is defined by `fileExtension` property of [TemplateEngine protocol](https://github.com/IBM-Swift/Kitura-TemplateEngine/blob/master/Sources/KituraTemplateEngine/TemplateEngine.swift))
 
-# Set a default template engine
-You can set a default template engine for a Router instance in order to save specifying template file extensions of that template engine.
+# Set the default template engine
+You can set the default template engine for a Router instance in order to save specifying template file extensions of that template engine.
 
 For example, after you set [GRMustache.swift](https://github.com/groue/GRMustache.swift) as a default template engine:
 ```swift
