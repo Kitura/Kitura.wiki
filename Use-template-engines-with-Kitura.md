@@ -42,6 +42,12 @@ You must register a template engine with a Router instance to be able to render 
 ```swift
 router.add(templateEngine: MustacheTemplateEngine())
 ```
+
+You should import the package of the template engine:
+```swift
+import KituraMustache
+```
+
 # Render a template
 You can render a template by calling `RouterResponse.render(_:context)` function. Example code for the template above:
 
