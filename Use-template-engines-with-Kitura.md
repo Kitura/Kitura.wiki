@@ -60,5 +60,12 @@ router.get("/trimmer") { _, response, next in
     try response.render("document", context: context).end()
 }
 ```
+
+The following response is sent as a result:
+> Hello Arthur
+Your beard trimmer will arrive on Sep 8, 2016.
+>
+Well, on Sep 11, 2016 because of a Martian attack.
+
 # Work with multiple template engines
 You can use templates from multiple template systems in your Kitura app. Kitura will know which template engine to use with which template file by file extensions. E.g., the extension for `GRMustache.swift` is `.mustache` and for `Stencil` is `.stencil`.
