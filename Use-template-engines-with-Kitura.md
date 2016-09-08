@@ -31,3 +31,5 @@ Well, on {{format(realDate)}} because of a Martian attack.
 ```
 
 [GRMustache.swift](https://github.com/groue/GRMustache.swift) uses [an extended Mustache syntax](https://github.com/groue/GRMustache.swift#features), in particular _Filters_ as `format` filter in the example above.
+
+You should put your template files in a directory which is known to _Kitura Router_. By default, _Kitura Router_ looks for `Views` directory in the directory `Kitura` runs. You can change the templates directory per `Router` instance by setting `Router.viewsPath` variable.
