@@ -1,4 +1,4 @@
-You can use template engines integrated with Kitura to generate the responses you return from templates in runtime. 
+A [template engine](https://en.wikipedia.org/wiki/Template_processor) allows _rendering_ of documents using static templates, by substituting template variables with actual values at runtime. This page explains how you can use template engines integrated with Kitura in your Kitura apps.
 
 # Supported template systems
 Currently, [Mustache](https://mustache.github.io) and [Stencil](https://github.com/kylef/Stencil) template systems are integrated with Kitura. However, Mustache is only supported on macOS and Stencil is only supported with snapshot `DEVELOPMENT-SNAPSHOT-2016-05-03-a`.
