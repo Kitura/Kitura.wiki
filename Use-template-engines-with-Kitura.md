@@ -20,7 +20,7 @@ Kitura is a modular framework &mdash; it means that by default you get only basi
 >Tip: If you generated your Xcode project previously, you have to regenerate it once you add a new dependency so Xcode will be aware of the added dependency.
 
 # Add your template files to your Kitura app
-Template files are text files that follow the syntax of a template system. Here is an example of a Mustache template:
+Template files are text files that follow the syntax of a template system. Here is an example of a Mustache template, taken from [GRMustache.swift](https://github.com/groue/GRMustache.swift).
 
 ```
 Hello {{name}}
@@ -29,3 +29,5 @@ Your beard trimmer will arrive on {{format(date)}}.
 Well, on {{format(realDate)}} because of a Martian attack.
 {{/late}}
 ```
+
+[GRMustache.swift](https://github.com/groue/GRMustache.swift) uses [an extended Mustache syntax](https://github.com/groue/GRMustache.swift#features), in particular _Filters_ as `format` filter in the example above.
