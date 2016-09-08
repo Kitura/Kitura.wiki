@@ -34,7 +34,7 @@ Well, on {{format(realDate)}} because of a Martian attack.
 
 [GRMustache.swift](https://github.com/groue/GRMustache.swift) uses [an extended Mustache syntax](https://github.com/groue/GRMustache.swift#features), in particular _Filters_ as `format` filter in the example above.
 
-You should put your template files in a _views directory_ which should be known to _Kitura Router_. By default, _Kitura Router_ gets the template files from `Views` directory in the directory `Kitura` runs. You can change the _views directory_ per [Router](https://github.com/IBM-Swift/Kitura/blob/master/Sources/Kitura/Router.swift) instance by setting `Router.viewsPath` variable.
+You should put your template files in a _views directory_ which should be known to _Kitura Router_. By default, _Kitura Router_ gets the template files from `Views` directory in the directory where `Kitura` runs. You can change the _views directory_ per [Router](https://github.com/IBM-Swift/Kitura/blob/master/Sources/Kitura/Router.swift) instance by setting `Router.viewsPath` variable.
 
 # Register a template engine with a Router instance
 To use a template engine, you must register it with a Router instance. You do it by calling `Router.add(templateEngine:)` function, e.g.:
