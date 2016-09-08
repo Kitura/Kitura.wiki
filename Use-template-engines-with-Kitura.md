@@ -88,7 +88,7 @@ You can use templates from multiple template engines in your Kitura app. Kitura 
 # Set the default template engine
 You can set the default template engine for a Router instance in order to save specifying template file extensions of that template engine.
 
-For example, after you set [GRMustache.swift](https://github.com/groue/GRMustache.swift) as a default template engine:
+For example, after you set [GRMustache.swift](https://github.com/groue/GRMustache.swift) as the default template engine:
 ```swift
 router.setDefault(templateEngine: MustacheTemplateEngine())
 ```
