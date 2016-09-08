@@ -36,5 +36,29 @@ Well, on {{format(realDate)}} because of a Martian attack.
 
 You should put your template files in a _views directory_ which should be known known to _Kitura Router_. By default, _Kitura Router_ looks for `Views` directory in the directory `Kitura` runs. You can change the _views directory_ per `Router` instance by setting `Router.viewsPath` variable.
 
+# Rendering a template
+You can render a template by calling `RouterResponse.render(_:context)` function. Example code for the template above:
+
+```swift
+router.get("/trimmer") { _, response, next in
+    defer {
+        next()
+    }
+    // the example from https://github.com/groue/GRMustache.swift/blob/master/README.md
+    var context: [String: Any] = [
+        "name": "Arthur",
+        "date": NSDate(),
+        "realDate": NSDate().addingTimeInterval(60*60*24*3),
+        "late": true
+    ]
+
+    // Let template format dates with `{{format(...)}}`
+    let dateFormatter = DateFormatter()
+    dateFormatter.dateStyle = .medium
+    context["format"] = dateFormatter
+
+    try response.render("document", context: context).end()
+}
+```
 # Work with multiple template engines
 You can use templates from multiple template systems in your Kitura app. Kitura will know which template engine to use with which template file by file extensions. E.g., the extension for `GRMustache.swift` is `.mustache` and for `Stencil` is `.stencil`.
