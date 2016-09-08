@@ -75,6 +75,7 @@ router.get("/trimmer") { _, response, next in
 
 The following response is sent as a result:
 > Hello Arthur
+> 
 Your beard trimmer will arrive on Sep 8, 2016.
 >
 Well, on Sep 11, 2016 because of a Martian attack.
