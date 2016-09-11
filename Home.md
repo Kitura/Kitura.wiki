@@ -11,7 +11,7 @@
  - [Parsing Requests](https://github.com/IBM-Swift/Kitura/wiki/Parsing-Requests)
  - [Adding User Authentication via Kitura Credentials](https://github.com/IBM-Swift/Kitura/wiki/Adding-User-Authentication-via-Kitura-Credentials)
  - [Adding Sessions with Kitura-Session](https://github.com/IBM-Swift/Kitura/wiki/Adding-sessions-with-KituraSession)
-- [Use Template Engines with Kitura](https://github.com/IBM-Swift/Kitura/wiki/Use-template-engines-with-Kitura)
+ - [Use Template Engines with Kitura](https://github.com/IBM-Swift/Kitura/wiki/Use-template-engines-with-Kitura)
 
 2. **DevOps**
 
