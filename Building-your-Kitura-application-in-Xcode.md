@@ -38,4 +38,4 @@ For iOS:
 
 For Kitura app:
 
-- Download the correct toolchain directly from [swift.org](https://swift.org/download/#snapshots) (the toolchain might be under `Older snapshotes`), install it, then go to `Xcode` => `Toolchains` and select your desired toolchain.
+- Download the correct toolchain directly from [swift.org](https://swift.org/download/#snapshots) (the toolchain might be under `Older snapshots`), install it, then go to `Xcode` => `Toolchains` and select your desired toolchain.
