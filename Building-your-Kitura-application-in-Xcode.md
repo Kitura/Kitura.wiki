@@ -27,7 +27,7 @@ To solve this, go to your project's build settings and add `$SRCROOT/.build/debu
 5. Be sure to choose to create new references to these projects and sources, but do not actually copy the files in the filesystem.
 6. Select the scheme you wish to build the server and the client respectively.
 
-##Toolchain settings
+## Toolchain settings
 We want to use a specific version of toolchain for a Kitura app, however, for an iOS app we have to use Xcode's default toolchain.
 
 To solve this situation:
