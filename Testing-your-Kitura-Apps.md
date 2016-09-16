@@ -2,7 +2,7 @@ This article will walk you through setting up tests in accordance of the XCTest 
 
 # Setting up the Tests directory
 1. In the root level of your project, create a folder called `Tests`.
-2. Inside the `Tests` directory you'll need to create a folder for holding your test suite module. I recommend that it is the same name as your App module.
+2. Inside the `Tests` directory you'll need to create a folder for holding your test suite module. It is recommended that it is the same name as your App module.
 
 # Creating Test Cases
 1. Create a new Swift file in the test suite folder.
