@@ -1,4 +1,4 @@
-**This article will walk you through setting up tests in accordance of the XCTest framework which is bundled with the Swift binary.**
+This article will walk you through setting up tests in accordance of the XCTest framework which is bundled with the Swift binary.
 
 # Setting up the Tests directory
 1. In the root level of your project, create a folder called `Tests`.
