@@ -18,11 +18,11 @@ Logging:
 Credentials:
 
 * https://github.com/IBM-Swift/Kitura-Credentials
-* https://github.com/IBM-Swift/Kitura-Credentials-Sample
-* https://github.com/IBM-Swift/Kitura-CredentialsHTTP
-* https://github.com/IBM-Swift/Kitura-CredentialsGoogle
 * https://github.com/IBM-Swift/Kitura-CredentialsFacebook
 * https://github.com/IBM-Swift/Kitura-CredentialsGitHub
+* https://github.com/IBM-Swift/Kitura-CredentialsGoogle
+* https://github.com/IBM-Swift/Kitura-CredentialsHTTP
+* https://github.com/IBM-Swift/Kitura-Credentials-Sample
 
 Sessions:
 
@@ -31,23 +31,23 @@ Sessions:
 
 Backend drivers:
 
-* https://github.com/IBM-Swift/Kitura-redis
 * https://github.com/IBM-Swift/Kitura-CouchDB
+* https://github.com/IBM-Swift/Kitura-redis
 
 Templating:
 
-* https://github.com/IBM-Swift/Kitura-SampleStencil
 * https://github.com/IBM-Swift/Kitura-MustacheTemplateEngine
-* https://github.com/IBM-Swift/Kitura-TemplateEngine
+* https://github.com/IBM-Swift/Kitura-SampleStencil
 * https://github.com/IBM-Swift/Kitura-StencilTemplateEngine
+* https://github.com/IBM-Swift/Kitura-TemplateEngine
 
 Middlewares:
 
+* https://github.com/IBM-Swift/Kitura-Cache
+* https://github.com/IBM-Swift/Kitura-Compression
 * https://github.com/IBM-Swift/Kitura-CORS
 * https://github.com/IBM-Swift/Kitura-CSRF
 * https://github.com/IBM-Swift/Kitura-ResponseTime
-* https://github.com/IBM-Swift/Kitura-Cache
-* https://github.com/IBM-Swift/Kitura-Compression
 
 Bridging:
 
