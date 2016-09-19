@@ -2,7 +2,7 @@ This page describes the steps I took for setting up my development environment f
 
 1) Install [Docker](https://docs.docker.com/engine/installation/) on your development system and start a Docker session/terminal.
 
-2) From the Docker session, pull down the `kitura-ubuntu` image from Docker Hub:
+2) From the Docker session, pull down the `swift-ubuntu` image from Docker Hub:
 
   `docker pull ibmcom/swift-ubuntu:latest`
 
