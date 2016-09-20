@@ -47,7 +47,7 @@ We are now ready to configure Kitura with our certificate and key and enable TLS
 On Linux, we also set the cipherSuite to _All_ to indicate that our server supports all the cipher suits. This is currently not needed on MacOS.
 
 
-```
+```swift
 let myCertPath = "/tmp/Creds/Self-Signed/cert.pem"
 let myKeyPath = "/tmp/Creds/Self-Signed/key.pem"
 
