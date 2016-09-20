@@ -4,9 +4,9 @@
 ## SSL/TLS
 Transport Layer Security (TLS) is a protocol for encrypting data that is sent over the Internet and it can provide three important features:
 
-- data privacy: The data that is exchanged between a server and client is not visible to anyone else;
-- data integrity: The data that is exchanged between a server and client cannot be modified by anyone else;
-- server authenticity: The server can prove its identity to the client and so prove the origin of sent data. 
+- **data privacy**: The data that is exchanged between a server and client is not visible to anyone else;
+- **data integrity**: The data that is exchanged between a server and client cannot be modified by anyone else;
+- **server authenticity**: The server can prove its identity to the client and so prove the origin of sent data. 
 
 TLS evolved out of Netscape's Secure Sockets Layer (SSL) protocol in order to fix most of its security flaws. The industry still uses the terms somewhat interchangeably for historical reasons. Any web site that you visit starting with https:// rather than http:// is using TLS/SSL for communication between your browser and their server.
 
