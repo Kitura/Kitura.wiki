@@ -1,4 +1,4 @@
-When hooking up middleware and handlers to your `Kitura` server, you can customize your paths using `Kitura`'s path syntax. This guide assumes familiarity with the concepts of `Kitura` app and route handler.
+When hooking up middleware and handlers to your Kitura server, you can customize your paths using Kitura's path syntax. This guide assumes familiarity with the concepts of Kitura app and route handler.
 
 ## Static Paths
 The most basic of paths, static paths, are supported. Simply specify the path as it is when mounting your middleware or handler, like so:
@@ -74,7 +74,7 @@ app.get("/:id(\\d+)") { req, res, next in
 
 In this case, the path `/:id(\\d+)` specifies that only digits should be matched; this path will be matched for `/123`, but not `/` or `/abc`.
 
-### Unamed Parameters
+### Unnamed Parameters
 You can use custom matching without naming a parameter, like so:
 
 ```swift
