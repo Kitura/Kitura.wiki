@@ -1,3 +1,5 @@
+# Writing Custom Paths
+
 When hooking up middleware and handlers to your Kitura server, you can customize your paths using Kitura's path syntax. This guide assumes familiarity with the concepts of Kitura app and route handler.
 
 ## Static Paths
