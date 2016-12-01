@@ -36,6 +36,7 @@ Backend drivers:
 
 Templating:
 
+* https://github.com/IBM-Swift/Kitura-Markdown
 * https://github.com/IBM-Swift/Kitura-MustacheTemplateEngine
 * https://github.com/IBM-Swift/Kitura-SampleStencil
 * https://github.com/IBM-Swift/Kitura-StencilTemplateEngine
@@ -56,4 +57,6 @@ Bridging:
 Experimental:
 
 * https://github.com/IBM-Swift/Swift-Kuery [WIP]
+* https://github.com/IBM-Swift/Swift-Kuery-SQLite [WIP]
+* https://github.com/IBM-Swift/Swift-Kuery-PostgreSQL [WIP]
 * https://github.com/IBM-Swift/Kitura-Request [WIP]
