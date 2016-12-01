@@ -18,3 +18,4 @@
 2. **DevOps**
 
  - [Moving to a New Version of the Swift Binaries](https://github.com/IBM-Swift/Kitura/wiki/Moving-To-A-New-Version-Of-The-Swift-Binaries)
+ - [Generating the Router verb code](https://github.com/IBM-Swift/Kitura/wiki/Router-Verb-Generation)
