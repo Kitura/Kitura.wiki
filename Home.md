@@ -8,6 +8,8 @@
     * [Kitura-net](https://github.com/IBM-Swift/Kitura-net)
 * Sample applications:
     * [Kitura-Sample](https://github.com/IBM-Swift/Kitura-Sample)
+* Configuration:
+    * [Configuration](https://github.com/IBM-Swift/Configuration)
 * Backend drivers:
     * [Kitura-CouchDB](https://github.com/IBM-Swift/Kitura-CouchDB)
     * [Kitura-redis](https://github.com/IBM-Swift/Kitura-redis)
