@@ -1,5 +1,5 @@
 # www.kitura.io
-Getting started guide, tutorials, API reference, and more.
+Please visit the above link for a getting started guide, tutorials, API reference, and more.
 
 ### DevOps
 
