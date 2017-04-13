@@ -1,4 +1,4 @@
-### [kitura.io](www.kitura.io) -- getting started guide, tutorials, API reference, and more
+**www.kitura.io -- getting started guide, tutorials, API reference, and more**
 
 **DevOps**
 
