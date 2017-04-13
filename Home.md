@@ -1,1 +1,49 @@
-Please visit _**[kitura.io](http://www.kitura.io/)**_ for help with getting started with Kitura, tutorials, API reference, and more.
+### Please visit _[kitura.io](http://www.kitura.io/)_ for help with getting started with Kitura, tutorials, API reference, and more.
+
+***
+
+### IBM-Swift/Kitura repositories:
+* Core:
+    * [Kitura](https://github.com/IBM-Swift/Kitura)
+    * [Kitura-net](https://github.com/IBM-Swift/Kitura-net)
+* Sample applications:
+    * [Kitura-Sample](https://github.com/IBM-Swift/Kitura-Sample)
+* Backend drivers:
+    * [Kitura-CouchDB](https://github.com/IBM-Swift/Kitura-CouchDB)
+    * [Kitura-redis](https://github.com/IBM-Swift/Kitura-redis)
+* SQL database abstraction layer:
+    * [Swift-Kuery](https://github.com/IBM-Swift/Swift-Kuery)
+    * [SwiftKueryMySQL](https://github.com/IBM-Swift/SwiftKueryMySQL)
+    * [Swift-Kuery-PostgreSQL](https://github.com/IBM-Swift/Swift-Kuery-PostgreSQL)
+    * [Swift-Kuery-SQLite](https://github.com/IBM-Swift/Swift-Kuery-SQLite)
+* Logging:
+    * [LoggerAPI](https://github.com/IBM-Swift/LoggerAPI)
+    * [HeliumLogger](https://github.com/IBM-Swift/HeliumLogger)
+* Sessions:
+    * [Kitura-Session](https://github.com/IBM-Swift/Kitura-Session)
+    * [Kitura-Session-Redis](https://github.com/IBM-Swift/Kitura-Session-Redis)
+* Credentials:
+    * [Kitura-Credentials](https://github.com/IBM-Swift/Kitura-Credentials)
+    * [Kitura-CredentialsFacebook](https://github.com/IBM-Swift/Kitura-CredentialsFacebook)
+    * [Kitura-CredentialsGitHub](https://github.com/IBM-Swift/Kitura-CredentialsGitHub)
+    * [Kitura-CredentialsGoogle](https://github.com/IBM-Swift/Kitura-CredentialsGoogle)
+    * [Kitura-CredentialsHTTP](https://github.com/IBM-Swift/Kitura-CredentialsHTTP)
+    * [Kitura-Credentials-Sample](https://github.com/IBM-Swift/Kitura-Credentials-Sample)
+* Templating:
+    * [Kitura-TemplateEngine](https://github.com/IBM-Swift/Kitura-TemplateEngine)
+    * [Kitura-Markdown](https://github.com/IBM-Swift/Kitura-Markdown)
+    * [Kitura-MustacheTemplateEngine](https://github.com/IBM-Swift/Kitura-MustacheTemplateEngine)
+    * [Kitura-SampleStencil](https://github.com/IBM-Swift/Kitura-SampleStencil)
+    * [Kitura-StencilTemplateEngine](https://github.com/IBM-Swift/Kitura-StencilTemplateEngine)
+* Middleware:
+    * [Kitura-Cache](https://github.com/IBM-Swift/Kitura-Cache)
+    * [Kitura-Compression](https://github.com/IBM-Swift/Kitura-Compression)
+    * [Kitura-CORS](https://github.com/IBM-Swift/Kitura-CORS)
+    * [Kitura-CSRF](https://github.com/IBM-Swift/Kitura-CSRF)
+    * [Kitura-ResponseTime](https://github.com/IBM-Swift/Kitura-ResponseTime)
+* JSON handling:
+    * [SwiftyJSON](https://github.com/IBM-Swift/SwiftyJSON)
+* Bridging:
+    * [Bridging](https://github.com/IBM-Swift/Bridging)
+* Experimental [WIP]:
+    * [Kitura-Request](https://github.com/IBM-Swift/Kitura-Request)
