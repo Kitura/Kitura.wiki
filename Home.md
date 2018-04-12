@@ -5,6 +5,7 @@
 ### IBM-Swift/Kitura repositories:
 * Core:
     * [Kitura](https://github.com/IBM-Swift/Kitura)
+    * [KituraContracts](https://github.com/IBM-Swift/KituraContracts)
     * [Kitura-net](https://github.com/IBM-Swift/Kitura-net)
 * Sample applications:
     * [Kitura-Sample](https://github.com/IBM-Swift/Kitura-Sample)
@@ -14,6 +15,7 @@
     * [Kitura-CouchDB](https://github.com/IBM-Swift/Kitura-CouchDB)
     * [Kitura-redis](https://github.com/IBM-Swift/Kitura-redis)
 * SQL database abstraction layer:
+    * [Swift-Kuery-ORM](https://github.com/IBM-Swift/Swift-Kuery-ORM)
     * [Swift-Kuery](https://github.com/IBM-Swift/Swift-Kuery)
     * [SwiftKueryMySQL](https://github.com/IBM-Swift/SwiftKueryMySQL)
     * [Swift-Kuery-PostgreSQL](https://github.com/IBM-Swift/Swift-Kuery-PostgreSQL)
