@@ -7,8 +7,15 @@
     * [Kitura](https://github.com/IBM-Swift/Kitura)
     * [KituraContracts](https://github.com/IBM-Swift/KituraContracts)
     * [Kitura-net](https://github.com/IBM-Swift/Kitura-net)
+    * [Kitura-WebSocket](https://github.com/IBM-Swift/Kitura-WebSocket)
+    * [BlueSocket]
+    * [BlueSSLService]
+    * [BlueCryptor]
+    * [BlueSignals]
+    * [BlueRSA]
 * Sample applications:
     * [Kitura-Sample](https://github.com/IBM-Swift/Kitura-Sample)
+    * [kubernetes-kitura-sample]
 * Configuration:
     * [Configuration](https://github.com/IBM-Swift/Configuration)
 * Backend drivers:
@@ -17,6 +24,7 @@
 * SQL database abstraction layer:
     * [Swift-Kuery-ORM](https://github.com/IBM-Swift/Swift-Kuery-ORM)
     * [Swift-Kuery](https://github.com/IBM-Swift/Swift-Kuery)
+    * [TypeDecoder]
     * [SwiftKueryMySQL](https://github.com/IBM-Swift/SwiftKueryMySQL)
     * [Swift-Kuery-PostgreSQL](https://github.com/IBM-Swift/Swift-Kuery-PostgreSQL)
     * [Swift-Kuery-SQLite](https://github.com/IBM-Swift/Swift-Kuery-SQLite)
@@ -46,3 +54,15 @@
     * [SwiftyJSON](https://github.com/IBM-Swift/SwiftyJSON)
 * Bridging:
     * [Bridging](https://github.com/IBM-Swift/Bridging)
+* Cloud:
+    * [Health]
+    * [CloudEnvironment]
+    * [SwiftMetrics]
+    * [Swift-cfenv]
+    * [FileKit]
+    * [SwiftyRequest]
+    * [CircuitBreaker]
+* Misc:
+    * [Swift-SMTP]
+    * [swift-html-entities]
+    * [Swift-JWT]
