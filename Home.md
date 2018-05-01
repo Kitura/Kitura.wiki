@@ -37,17 +37,12 @@
     * [Kitura-TemplateEngine](https://github.com/IBM-Swift/Kitura-TemplateEngine)
     * [Kitura-Markdown](https://github.com/IBM-Swift/Kitura-Markdown)
     * [Kitura-MustacheTemplateEngine](https://github.com/IBM-Swift/Kitura-MustacheTemplateEngine)
-    * [Kitura-SampleStencil](https://github.com/IBM-Swift/Kitura-SampleStencil)
     * [Kitura-StencilTemplateEngine](https://github.com/IBM-Swift/Kitura-StencilTemplateEngine)
 * Middleware:
     * [Kitura-Cache](https://github.com/IBM-Swift/Kitura-Cache)
     * [Kitura-Compression](https://github.com/IBM-Swift/Kitura-Compression)
     * [Kitura-CORS](https://github.com/IBM-Swift/Kitura-CORS)
-    * [Kitura-CSRF](https://github.com/IBM-Swift/Kitura-CSRF)
-    * [Kitura-ResponseTime](https://github.com/IBM-Swift/Kitura-ResponseTime)
 * JSON handling:
     * [SwiftyJSON](https://github.com/IBM-Swift/SwiftyJSON)
 * Bridging:
     * [Bridging](https://github.com/IBM-Swift/Bridging)
-* Experimental [WIP]:
-    * [Kitura-Request](https://github.com/IBM-Swift/Kitura-Request)
